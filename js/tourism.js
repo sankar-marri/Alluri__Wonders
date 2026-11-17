@@ -61,7 +61,7 @@ const TourismModule = {
         if (categoryFilter === "waterfalls") return cat.includes("waterfall");
         if (categoryFilter === "caves") return cat.includes("cave") || cat.includes("geology");
         if (categoryFilter === "valleys") return cat.includes("valley") || cat.includes("hill");
-        if (categoryFilter === "heritage") return cat.includes("heritage") || cat.includes("culture") || cat.includes("eco");
+        if (categoryFilter === "heritage") return cat.includes("heritage") || cat.includes("culture") || cat.includes("eco") || cat.includes("skill");
         return true;
       });
     }

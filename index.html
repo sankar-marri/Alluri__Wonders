@@ -278,7 +278,10 @@
             <button class="map-filter-btn" data-category="waterfalls">Waterfalls</button>
             <button class="map-filter-btn" data-category="caves">Caves & Geology</button>
             <button class="map-filter-btn" data-category="valleys">Valleys & Hills</button>
-            <button class="map-filter-btn" data-category="heritage">Tribal Culture</button>
+            <button class="map-filter-btn" data-category="heritage">Tribal Culture & Skills</button>
+            <button class="map-filter-btn" style="border-color:#f59e0b; color:#fde047; background:rgba(245,158,11,0.15); font-weight:700;" onclick="MapModule.flyToDestination('pedhabayalu-ytc')">
+              ⭐ Focus YTC Pedhabayalu
+            </button>
           </div>
 
           <div class="map-actions">
@@ -708,6 +711,7 @@
             <div class="form-group">
               <label class="form-label">Mandal / Region (ASR District / AP)</label>
               <select id="checkout-mandal" class="form-input">
+                <option value="Pedhabayalu">Pedhabayalu (YTC & Agency)</option>
                 <option value="Araku Valley">Araku Valley</option>
                 <option value="Paderu">Paderu Headquarters</option>
                 <option value="Lambasingi / Chintapalle">Lambasingi / Chintapalle</option>
@@ -876,6 +880,7 @@
             <div class="form-group">
               <label class="form-label">Mandal in ASR District *</label>
               <select id="emp-app-mandal" class="form-input">
+                <option value="Pedhabayalu">Pedhabayalu (YTC Skill Center)</option>
                 <option value="Araku Valley">Araku Valley</option>
                 <option value="Dumbriguda">Dumbriguda</option>
                 <option value="Paderu">Paderu</option>
@@ -992,6 +997,7 @@
             <li><a href="#tourism" onclick="TourismModule.openDestinationModal('katiki-waterfalls')">Katiki Waterfalls</a></li>
             <li><a href="#tourism" onclick="TourismModule.openDestinationModal('vanjangi-cloud-hills')">Vanjangi Clouds</a></li>
             <li><a href="#tourism" onclick="TourismModule.openDestinationModal('chaparai-waterfalls')">Chaparai Cascades</a></li>
+            <li><a href="#map-section" onclick="MapModule.flyToDestination('pedhabayalu-ytc')">⭐ YTC Pedhabayalu</a></li>
           </ul>
         </div>
 

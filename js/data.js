@@ -260,6 +260,33 @@ const ALLURI_DATA = {
       howToReach: "Direct ghat road from Rajahmundry (NH-516E) or via Rampachodavaram.",
       guideAvailable: true,
       guideContact: "+91 886 424 0111 (Maredumilli VSS Center)"
+    },
+    {
+      id: "pedhabayalu-ytc",
+      name: "YTC Pedhabayalu (Youth Training Centre)",
+      category: "Tribal Heritage & Skill Hub",
+      tag: "Youth Empowerment Landmark",
+      location: "Pedhabayalu Mandal Center, ASR District",
+      distance: "28 km from Paderu, 138 km from Visakhapatnam",
+      elevation: "870 m (2,854 ft)",
+      bestTime: "Throughout the year (October to March peak)",
+      entryFee: "Free / Community Center",
+      timings: "9:00 AM – 5:30 PM (Campus & Skill Labs)",
+      coords: [18.2592, 82.5731],
+      rating: 4.9,
+      reviewsCount: 520,
+      image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80",
+      description: "The Youth Training Centre (YTC) in Pedhabayalu is a premier ITDA tribal skill development and vocational empowerment institution in ASR District. Perched amidst picturesque Eastern Ghats ridges and coffee-terraced valleys, it equips indigenous youth with modern digital trades, agricultural craftsmanship, electrical technical skills, and eco-tourism guide certifications.",
+      highlights: [
+        "Premier ITDA Youth Training Centre (YTC) in ASR Agency area",
+        "Vocational training in solar energy, organic farming & digital technologies",
+        "Gateway to scenic Jalaput reservoir backwaters and Matsyagundam",
+        "Surrounded by lush hill coffee terraces and weekly tribal shandies",
+        "Nurturing local tribal youth leadership and sustainable eco-tourism guides"
+      ],
+      howToReach: "Accessible via scenic Paderu-Pedhabayalu Ghat road (28 km northwest of Paderu); regular APSRTC buses and shared agency jeeps.",
+      guideAvailable: true,
+      guideContact: "+91 8935 252200 (YTC Facilitation & Tourism Desk, Pedhabayalu)"
     }
   ],
 
@@ -346,6 +373,27 @@ const ALLURI_DATA = {
         { day: "Thu", temp: "28° / 20°", condition: "Warm & Green", icon: "sun" },
         { day: "Fri", temp: "27° / 19°", condition: "Passing Clouds", icon: "cloud" },
         { day: "Sat", temp: "29° / 21°", condition: "Sunny", icon: "sun" }
+      ]
+    },
+    {
+      id: "pedhabayalu",
+      name: "Pedhabayalu (YTC)",
+      coords: { lat: 18.2592, lon: 82.5731 },
+      altitude: "870m",
+      defaultCondition: "Cool & Pleasant",
+      defaultTemp: 22,
+      defaultMin: 14,
+      defaultMax: 27,
+      defaultHumidity: 65,
+      defaultWind: "10 km/h E",
+      defaultRainfall: "0 mm",
+      defaultPressure: "1013 hPa",
+      forecast: [
+        { day: "Today", temp: "22° / 14°", condition: "Cool Breeze", icon: "wind" },
+        { day: "Wed", temp: "23° / 13°", condition: "Sunny & Crisp", icon: "sun" },
+        { day: "Thu", temp: "21° / 12°", condition: "Morning Mist", icon: "cloud-fog" },
+        { day: "Fri", temp: "22° / 14°", condition: "Pleasant", icon: "sun" },
+        { day: "Sat", temp: "24° / 15°", condition: "Partly Cloudy", icon: "cloud-sun" }
       ]
     }
   ],

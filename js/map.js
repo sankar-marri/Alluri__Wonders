@@ -56,32 +56,35 @@ const MapModule = {
         if (filterCategory === "waterfalls" && !catLower.includes("waterfall")) return;
         if (filterCategory === "caves" && !catLower.includes("cave") && !catLower.includes("geology")) return;
         if (filterCategory === "valleys" && !catLower.includes("valley") && !catLower.includes("hill")) return;
-        if (filterCategory === "heritage" && !catLower.includes("heritage") && !catLower.includes("culture") && !catLower.includes("eco")) return;
+        if (filterCategory === "heritage" && !catLower.includes("heritage") && !catLower.includes("culture") && !catLower.includes("eco") && !catLower.includes("skill")) return;
       }
+
+      const isYtc = dest.id === "pedhabayalu-ytc";
 
       // Custom HTML Marker Icon
       const customIcon = L.divIcon({
         className: "custom-map-pin",
         html: `
           <div style="
-            background: linear-gradient(135deg, #10b981, #064e3b);
-            border: 2px solid #f59e0b;
+            background: ${isYtc ? 'linear-gradient(135deg, #f59e0b, #b45309)' : 'linear-gradient(135deg, #10b981, #064e3b)'};
+            border: 2px solid ${isYtc ? '#fde047' : '#f59e0b'};
             color: #ffffff;
-            width: 32px;
-            height: 32px;
+            width: ${isYtc ? '36px' : '32px'};
+            height: ${isYtc ? '36px' : '32px'};
             border-radius: 50% 50% 50% 0;
             transform: rotate(-45deg);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            box-shadow: ${isYtc ? '0 0 20px rgba(245, 158, 11, 0.8), 0 4px 12px rgba(0,0,0,0.6)' : '0 4px 12px rgba(0,0,0,0.5)'};
             cursor: pointer;
+            z-index: ${isYtc ? 100 : 10};
           ">
-            <span style="transform: rotate(45deg); font-size: 13px;">📍</span>
+            <span style="transform: rotate(45deg); font-size: ${isYtc ? '16px' : '13px'};">${isYtc ? '⭐' : '📍'}</span>
           </div>
         `,
-        iconSize: [32, 32],
-        iconAnchor: [16, 32],
+        iconSize: isYtc ? [36, 36] : [32, 32],
+        iconAnchor: isYtc ? [18, 36] : [16, 32],
         popupAnchor: [0, -32]
       });
 
@@ -123,5 +126,33 @@ const MapModule = {
       this.map.setView([18.15, 82.75], 9);
       Utils.showToast("Map view reset to Alluri District", "info");
     }
+  },
+
+  flyToDestination(destId) {
+    const dest = ALLURI_DATA.destinations.find(d => d.id === destId);
+    if (!dest || !this.map) return;
+
+    // Reset filter to 'all' so destination is visible
+    this.renderMarkers("all");
+    document.querySelectorAll(".map-filter-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.category === "all");
+    });
+
+    // Fly to coordinates with zoom
+    this.map.flyTo(dest.coords, 12, { duration: 1.5 });
+
+    // Open popup after animation
+    setTimeout(() => {
+      this.markersLayer.eachLayer(layer => {
+        if (layer.getLatLng) {
+          const latLng = layer.getLatLng();
+          if (Math.abs(latLng.lat - dest.coords[0]) < 0.005 && Math.abs(latLng.lng - dest.coords[1]) < 0.005) {
+            layer.openPopup();
+          }
+        }
+      });
+    }, 1600);
+
+    Utils.showToast(`Navigated to ${dest.name} on the map! 📍`, "success");
   }
 };
