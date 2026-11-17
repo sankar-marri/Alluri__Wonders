@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circular background badge with golden rim -->
+  <circle cx="50" cy="50" r="46" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="3"/>
+
+  <!-- Rising Sun behind Eastern Ghats -->
+  <circle cx="50" cy="40" r="14" fill="url(#goldGrad)"/>
+
+  <!-- Sun Rays -->
+  <path d="M50 20 L50 14 M64 26 L69 22 M36 26 L31 22" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Eastern Ghats Mountain Ridges -->
+  <path d="M12 72 L38 38 L62 65 L76 50 L88 72 Z" fill="url(#mountainGrad)"/>
+  <path d="M30 72 L48 52 L68 72 Z" fill="#047857" opacity="0.85"/>
+
+  <!-- Coffee Branch / Golden Leaf in front -->
+  <path d="M50 82 C45 74 46 62 55 58 C62 64 60 76 50 82 Z" fill="url(#goldGrad)"/>
+  <path d="M50 82 L53 60" stroke="#064e3b" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
