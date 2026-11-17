@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bronzeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="30%" stop-color="#d97706"/>
+      <stop offset="70%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="clothGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="50%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+    <linearGradient id="bowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <filter id="heroGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#10b981" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Pedestal / Mountain Rock Base -->
+  <path d="M140 640 L110 700 L390 700 L360 640 Z" fill="#1c1917" stroke="#059669" stroke-width="2"/>
+  <path d="M120 660 L380 660" stroke="#f59e0b" stroke-width="2" opacity="0.6"/>
+
+  <!-- Legs & Dhoti (Warrior Stance) -->
+  <path d="M170 520 L150 650 L200 650 L220 530 Z" fill="url(#skinGrad)"/>
+  <path d="M280 520 L300 650 L350 650 L330 530 Z" fill="url(#skinGrad)"/>
+  <!-- Traditional Saffron Dhoti -->
+  <path d="M180 390 C160 440 140 510 160 560 C180 570 240 580 250 510 C260 580 320 570 340 560 C360 510 340 440 320 390 Z" fill="url(#clothGrad)" filter="url(#heroGlow)"/>
+  <!-- Waist Belt & Dagger -->
+  <rect x="180" y="380" width="140" height="22" rx="4" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M240 380 L235 440 L245 440 Z" fill="#e2e8f0" stroke="#f59e0b" stroke-width="2"/>
+
+  <!-- Muscular Torso (Toughened Freedom Fighter) -->
+  <path d="M190 240 C170 290 180 360 190 390 L310 390 C320 360 330 290 310 240 Z" fill="url(#skinGrad)"/>
+  <!-- Saffron Angavastram / Cross Sash -->
+  <path d="M190 240 L310 390 L280 400 L170 255 Z" fill="url(#clothGrad)" opacity="0.9"/>
+
+  <!-- Left Arm Extended Holding Bow Raised High -->
+  <!-- Left Shoulder & Bicep -->
+  <path d="M300 240 C340 220 380 180 420 130 C410 120 390 125 360 160 C330 190 310 220 300 240 Z" fill="url(#skinGrad)"/>
+  <!-- Forearm & Hand gripping Bow -->
+  <path d="M420 130 L450 70 L435 60 L400 120 Z" fill="url(#skinGrad)"/>
+  <circle cx="445" cy="65" r="14" fill="url(#skinGrad)"/>
+
+  <!-- Right Arm Drawing Bowstring Back -->
+  <path d="M200 240 C160 250 120 270 90 280 C95 295 110 300 140 290 L200 260 Z" fill="url(#skinGrad)"/>
+  <!-- Forearm pulled back to cheek -->
+  <path d="M90 280 L140 210 L155 220 L110 290 Z" fill="url(#skinGrad)"/>
+  <circle cx="150" cy="210" r="13" fill="url(#skinGrad)"/>
+
+  <!-- Quiver on Back with Arrows -->
+  <rect x="180" y="190" width="30" height="150" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="2" transform="rotate(25 180 190)"/>
+  <path d="M175 180 L160 130 M185 185 L180 125 M195 190 L200 130" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Head, Fierce Eyes, Beard, Mustache & Traditional Turban Band -->
+  <circle cx="250" cy="180" r="45" fill="url(#skinGrad)"/>
+  <!-- Flowing Black Hair -->
+  <path d="M210 160 C200 110 300 110 290 160 C305 185 300 220 290 240 C280 200 220 200 210 160 Z" fill="#1c1917"/>
+  <!-- Saffron Freedom Headband / Rumal -->
+  <path d="M215 155 C235 145 265 145 285 155 L287 170 C265 160 235 160 213 170 Z" fill="url(#clothGrad)" stroke="#fef08a" stroke-width="1.5"/>
+  <!-- Proud Beard & Mustache -->
+  <path d="M225 195 Q250 205 275 195 Q250 225 225 195 Z" fill="#1c1917"/>
+  <path d="M230 200 Q250 245 270 200 Q250 255 230 200 Z" fill="#171717"/>
+
+  <!-- The Great Longbow (Kodanda) Raised Towards Sky -->
+  <path d="M470 10 Q430 180 410 360" fill="none" stroke="url(#bowGrad)" stroke-width="8" stroke-linecap="round"/>
+  <!-- Bowstring -->
+  <path d="M470 10 L150 210 L410 360" fill="none" stroke="#fef08a" stroke-width="2" stroke-dasharray="8,2" opacity="0.9"/>
+  <!-- Golden Arrow Aimed at Sky -->
+  <path d="M150 210 L480 30" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="485,25 470,25 480,40" fill="#f59e0b"/>
+</svg>

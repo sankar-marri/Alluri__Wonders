@@ -1,5 +1,6 @@
 /**
  * ALLURI WONDERS - Tourism Destinations Module
+ * Renders Top Tourist Places in Alluri horizontal carousel & detail modal
  */
 
 const TourismModule = {
@@ -7,8 +8,7 @@ const TourismModule = {
 
   init() {
     this.loadFavorites();
-    this.renderDestinations();
-    this.setupCategoryFilters();
+    this.renderHorizontalStrip();
   },
 
   loadFavorites() {
@@ -29,9 +29,9 @@ const TourismModule = {
   },
 
   updateFavCounter() {
-    const counterEl = document.getElementById("fav-count-badge");
-    if (counterEl) {
-      counterEl.textContent = this.favorites.size;
+    const el = document.getElementById("nav-fav-badge");
+    if (el) {
+      el.textContent = this.favorites.size;
     }
   },
 
@@ -40,82 +40,39 @@ const TourismModule = {
 
     if (this.favorites.has(destId)) {
       this.favorites.delete(destId);
-      Utils.showToast("Removed from saved places", "info");
+      Utils.showToast("Removed from wishlist", "info");
     } else {
       this.favorites.add(destId);
-      Utils.showToast("Saved to your favourite destinations! ❤️", "success");
+      Utils.showToast("Saved to favorites! ❤️", "success");
     }
 
     this.saveFavorites();
-    this.renderDestinations();
+    this.renderHorizontalStrip();
+    MarketplaceModule.renderProducts();
   },
 
-  renderDestinations(categoryFilter = "all") {
-    const grid = document.getElementById("destinations-grid");
-    if (!grid) return;
+  renderHorizontalStrip() {
+    const container = document.getElementById("destinations-horizontal-strip");
+    if (!container) return;
 
-    let items = ALLURI_DATA.destinations;
-    if (categoryFilter !== "all") {
-      items = items.filter(d => {
-        const cat = d.category.toLowerCase();
-        if (categoryFilter === "waterfalls") return cat.includes("waterfall");
-        if (categoryFilter === "caves") return cat.includes("cave") || cat.includes("geology");
-        if (categoryFilter === "valleys") return cat.includes("valley") || cat.includes("hill");
-        if (categoryFilter === "heritage") return cat.includes("heritage") || cat.includes("culture") || cat.includes("eco") || cat.includes("skill");
-        return true;
-      });
-    }
-
-    grid.innerHTML = items.map(dest => {
-      const isFav = this.favorites.has(dest.id);
-      return `
-        <div class="glass-card destination-card">
-          <div class="dest-img-wrap">
-            <img src="${dest.image}" alt="${dest.name}" class="dest-img" loading="lazy">
-            <span class="dest-tag-badge">${dest.tag}</span>
-            <button class="dest-fav-btn ${isFav ? 'active' : ''}" 
-                    title="${isFav ? 'Remove Favorite' : 'Add to Favorites'}"
-                    onclick="TourismModule.toggleFavorite('${dest.id}', event)">
-              ${isFav ? '❤️' : '🤍'}
-            </button>
-          </div>
-
-          <div class="dest-content">
-            <div class="dest-meta-row">
-              <span class="dest-category">${dest.category}</span>
-              <span class="dest-rating">⭐ ${dest.rating} <span style="color:#94a3b8; font-weight:normal;">(${dest.reviewsCount})</span></span>
-            </div>
-
-            <h3 class="dest-name">${dest.name}</h3>
-
-            <div class="dest-location-info">
-              <span>📍</span> <span>${dest.distance}</span>
-            </div>
-
-            <p class="dest-desc">${dest.description}</p>
-
-            <div class="dest-footer-row">
-              <span class="dest-timing-pill">⏱️ ${dest.timings.split("(")[0]}</span>
-              <button class="btn btn-primary btn-sm" onclick="TourismModule.openDestinationModal('${dest.id}')">
-                View Details &rarr;
-              </button>
-            </div>
-          </div>
+    container.innerHTML = ALLURI_DATA.destinations.map(d => `
+      <div class="dest-mini-card" onclick="TourismModule.openDestinationModal('${d.id}')">
+        <div class="dest-mini-img-wrap">
+          <img src="${d.image}" alt="${d.name}" loading="lazy">
         </div>
-      `;
-    }).join("");
+        <div class="dest-mini-details">
+          <div class="dest-mini-name">${d.name}</div>
+          <div class="dest-mini-sub">${d.category} • ${d.distance}</div>
+        </div>
+      </div>
+    `).join("");
   },
 
-  setupCategoryFilters() {
-    const pills = document.querySelectorAll(".dest-filter-pill");
-    pills.forEach(pill => {
-      pill.addEventListener("click", () => {
-        pills.forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        const cat = pill.dataset.category || "all";
-        this.renderDestinations(cat);
-      });
-    });
+  scrollCarousel(direction) {
+    const container = document.getElementById("destinations-horizontal-strip");
+    if (!container) return;
+    const scrollAmount = 260 * direction;
+    container.scrollBy({ left: scrollAmount, behavior: "smooth" });
   },
 
   openDestinationModal(destId) {
@@ -127,29 +84,22 @@ const TourismModule = {
 
     document.getElementById("dest-modal-title").textContent = dest.name;
     document.getElementById("dest-modal-img").src = dest.image;
-    document.getElementById("dest-modal-tag").textContent = dest.tag;
-    document.getElementById("dest-modal-cat").textContent = dest.category;
+    document.getElementById("dest-modal-tag").textContent = dest.category;
+    document.getElementById("dest-modal-cat").textContent = `${dest.distance} from Vizag`;
     document.getElementById("dest-modal-desc").textContent = dest.description;
-    
     document.getElementById("dest-modal-distance").textContent = dest.distance;
-    document.getElementById("dest-modal-besttime").textContent = dest.bestTime;
-    document.getElementById("dest-modal-entry").textContent = dest.entryFee;
+    document.getElementById("dest-modal-besttime").textContent = dest.bestTime || "Sep to Mar";
+    document.getElementById("dest-modal-entry").textContent = dest.entryFee || "Free";
     document.getElementById("dest-modal-elevation").textContent = dest.elevation || "Variable";
-    document.getElementById("dest-modal-reach").textContent = dest.howToReach;
+    document.getElementById("dest-modal-reach").textContent = `Scenic Ghat road NH-516E or agency link; bus and cab services available.`;
 
     const highlightsList = document.getElementById("dest-modal-highlights");
-    if (highlightsList && dest.highlights) {
-      highlightsList.innerHTML = dest.highlights.map(h => `
-        <li><span class="bullet">✦</span> <span>${h}</span></li>
-      `).join("");
-    }
-
-    const guideBtn = document.getElementById("dest-modal-guide-btn");
-    if (guideBtn) {
-      guideBtn.onclick = () => {
-        modal.classList.remove("active");
-        SellerEmploymentModule.openGuideBookingModal(dest.name);
-      };
+    if (highlightsList) {
+      highlightsList.innerHTML = `
+        <li><span class="bullet">✦</span> <span>Rating: ⭐ ${dest.rating} (${dest.reviewsCount} reviews)</span></li>
+        <li><span class="bullet">✦</span> <span>Timings: ${dest.timings || 'Open 24/7'}</span></li>
+        <li><span class="bullet">✦</span> <span>Certified local eco-guides available</span></li>
+      `;
     }
 
     modal.classList.add("active");

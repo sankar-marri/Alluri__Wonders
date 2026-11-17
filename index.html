@@ -3,533 +3,396 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ALLURI WONDERS | Eastern Ghats Tourism & Local Commerce Hub</title>
-  <meta name="description" content="Official regional tourism and local commerce digital platform for Alluri Sitarama Raju District, Andhra Pradesh, India. Explore Araku Valley, Borra Caves, Lambasingi, live weather, and shop authentic tribal organic products.">
-  <meta name="theme-color" content="#08170e">
+  <title>ALLURI WONDERS | Nature • Tourism • Local Farmers • Our Pride</title>
+  <meta name="description" content="ALLURI WONDERS - Regional tourism and local commerce platform of Alluri Sitarama Raju District, Andhra Pradesh.">
+  <meta name="theme-color" content="#07190e">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
 
-  <!-- Leaflet CSS for Interactive OpenStreetMap -->
+  <!-- Leaflet CSS for Interactive Map -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Core Application Stylesheets -->
+  <!-- Core Stylesheet matching Reference Layout -->
   <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/navbar-footer.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/marketplace.css">
   <link rel="stylesheet" href="css/modals.css">
-  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
-  <!-- ==========================================================================
-       TOP ANNOUNCEMENT & TICKER BAR
-       ========================================================================== -->
-  <div class="top-ticker">
-    <div class="container">
-      <div class="ticker-left">
-        <span class="ticker-badge">Live Updates</span>
-        <span class="ticker-text">
-          🌿 Lambasingi winter morning mist reported at 14°C • Araku Vistadome trains running on schedule • 100% Organic GI-Tagged Coffee beans in fresh stock!
-        </span>
-      </div>
-      <div class="ticker-right">
-        <a href="#weather" class="ticker-link"><span>⛅</span> Live Weather</a>
-        <a href="#market-trends" class="ticker-link"><span>📈</span> GCC Shandy Rates</a>
-        <a href="#employment" class="ticker-link"><span>🤝</span> Farmer & Guide Onboarding</a>
-      </div>
-    </div>
-  </div>
+  <!-- Ambient Foliage Corner Decorations -->
+  <div class="foliage-decor-tl"></div>
+  <div class="foliage-decor-br"></div>
 
-  <!-- ==========================================================================
-       STICKY NAVIGATION BAR
-       ========================================================================== -->
-  <header class="main-nav" id="main-navbar">
-    <div class="container nav-container">
-      <!-- Brand Logo -->
-      <a href="#hero" class="brand-logo">
-        <div class="brand-emblem">
-          <img src="assets/images/logo.svg" alt="Alluri Wonders Emblem" width="34" height="34">
+  <!-- Main Dashboard Container -->
+  <div class="dashboard-wrapper">
+
+    <!-- Top Tagline & Quote Bar -->
+    <div class="top-tagline-bar">
+      <span class="top-sub-tags">Explore • Experience • Support Local • Keep ASR Clean</span>
+      <span class="top-quote">“Nature is not a place to visit, it’s a home to protect.” 🍃</span>
+    </div>
+
+    <!-- ======================================================================
+         TOP NAVIGATION BAR
+         ====================================================================== -->
+    <header class="dashboard-nav">
+      <!-- Left Brand Logo -->
+      <a href="#hero" class="nav-left-brand">
+        <div class="brand-icon-shield">
+          <img src="assets/images/logo.svg" alt="Alluri Wonders Emblem" width="28" height="28">
         </div>
-        <div class="brand-text-wrap">
-          <div class="brand-title">ALLURI <span>WONDERS</span></div>
-          <div class="brand-subtitle">Eastern Ghats • ASR District</div>
+        <div class="brand-title-wrap">
+          <h1>ALLURI <span>WONDERS</span></h1>
+          <div class="brand-subtitle-text">Nature • Tourism • Local Farmers • Our Pride</div>
         </div>
       </a>
 
-      <!-- Desktop Nav Links -->
-      <nav class="nav-links" id="nav-links-menu">
-        <a href="#hero" class="nav-link active">Home</a>
-        <a href="#tourism" class="nav-link">Tourism</a>
-        <a href="#weather" class="nav-link">Live Weather</a>
-        <a href="#map-section" class="nav-link">Map</a>
-        <a href="#market-trends" class="nav-link">Market Trends</a>
-        <a href="#marketplace" class="nav-link">Local Products</a>
-        <a href="javascript:void(0)" class="nav-link" onclick="CheckoutModule.openOrdersModal()">Orders</a>
-        <a href="#employment" class="nav-link">Employment</a>
-        <a href="#about" class="nav-link">About Us</a>
+      <!-- Center Menu Navigation Pills -->
+      <nav class="nav-center-menu">
+        <a href="#hero" class="nav-pill-link active">Home</a>
+        <a href="#tourist-places" class="nav-pill-link">Tourism</a>
+        <a href="#weather-card" class="nav-pill-link">Live Weather</a>
+        <a href="#market-trends" class="nav-pill-link">Market Trends</a>
+        <a href="#local-products" class="nav-pill-link">Local Products</a>
+        <a href="#map-card" class="nav-pill-link">Map</a>
+        <a href="javascript:void(0)" class="nav-pill-link" onclick="CheckoutModule.openOrdersModal()">Orders</a>
+        <a href="javascript:void(0)" class="nav-pill-link" onclick="SellerEmploymentModule.openApplicationModal('farmer')">About Us</a>
       </nav>
 
-      <!-- Nav Action Buttons -->
-      <div class="nav-actions">
-        <!-- Universal Search Trigger -->
-        <button class="nav-action-btn" id="nav-search-btn" title="Search places and products (Ctrl+K)">
-          <span>🔍</span>
-        </button>
+      <!-- Right Action Controls -->
+      <div class="nav-right-actions">
+        <!-- Search Input -->
+        <div class="nav-search-bar">
+          <span style="font-size:0.85rem; color:#94a3b8;">🔍</span>
+          <input type="text" id="global-search-input" placeholder="Search places, products, or vendors..." onkeyup="handleGlobalSearch(event)">
+        </div>
 
-        <!-- Saved / Favorites Button -->
-        <button class="nav-action-btn" id="nav-fav-btn" title="Saved Places & Favorites" onclick="TourismModule.renderDestinations('all'); window.location.hash='#tourism';">
+        <!-- Wishlist / Favorites -->
+        <div class="icon-badge-btn" title="Saved Places" onclick="TourismModule.openDestinationModal('pedhabayalu-ytc')">
           <span>🤍</span>
-          <span class="nav-badge-count" id="fav-count-badge">0</span>
-        </button>
+          <span class="mini-badge" id="nav-fav-badge">0</span>
+        </div>
 
-        <!-- Shopping Cart Trigger -->
-        <button class="nav-action-btn" id="nav-cart-btn" title="View Cart" onclick="CartModule.openDrawer()">
+        <!-- Cart Icon -->
+        <div class="icon-badge-btn" title="View Cart" onclick="CartModule.openCheckout()">
           <span>🛒</span>
-          <span class="nav-badge-count cart-count-badge" style="display:none;">0</span>
-        </button>
+          <span class="mini-badge" id="nav-cart-badge">3</span>
+        </div>
 
-        <!-- User Profile / Auth Button -->
-        <button class="user-profile-btn" id="nav-profile-btn">
-          <div class="user-avatar-pill" id="nav-user-avatar">👤</div>
-          <span id="nav-user-text">Login / Sign Up</span>
-        </button>
+        <!-- User Profile Avatar -->
+        <div class="icon-badge-btn" title="User Profile" onclick="AuthModule.openAuthModal('login')">
+          <span>👤</span>
+        </div>
 
-        <!-- Mobile Menu Toggle Button -->
-        <button class="mobile-nav-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
-          <span></span>
-          <span></span>
-          <span></span>
+        <!-- Login / Sign Up Button -->
+        <button class="btn-nav-login" onclick="AuthModule.openAuthModal('login')">
+          Login / Sign Up
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- ==========================================================================
-       HERO SECTION
-       ========================================================================== -->
-  <section class="hero-section" id="hero">
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <div class="hero-badge-wrap">
-        <span class="hero-badge-dot"></span>
-        <span class="hero-badge-text">Alluri Sitarama Raju District • Andhra Pradesh, India</span>
+    <!-- ======================================================================
+         TIER 1: HERO DASHBOARD ROW (Hero Banner + Live Weather + Mini Map)
+         ====================================================================== -->
+    <div class="hero-dashboard-row" id="hero">
+
+      <!-- 1. Left Hero Banner with Alluri Sitarama Raju Statue -->
+      <div class="hero-welcome-card">
+        <div class="hero-text-content">
+          <div class="hero-welcome-script">Welcome to</div>
+          <div class="hero-brand-gold-title">
+            ALLURI<br>WONDERS 🍃
+          </div>
+          <div class="hero-telugu-quote">
+            మన ప్రకృతి ... మన సంస్కృతి ... మన రైతులు ... మన గర్వం
+          </div>
+          <div class="hero-english-tagline">
+            Experience the Real Beauty of Eastern Ghats
+          </div>
+
+          <!-- 4 Quick Filter Pills -->
+          <div class="hero-quick-pills">
+            <a href="#tourist-places" class="quick-pill-btn">Explore Tourism</a>
+            <a href="#weather-card" class="quick-pill-btn">Live Weather</a>
+            <a href="#local-products" class="quick-pill-btn">Shop Local</a>
+            <a href="#map-card" class="quick-pill-btn">View Map</a>
+          </div>
+        </div>
+
+        <!-- Grand Statue of Alluri Sitarama Raju aiming his bow & arrow -->
+        <img src="assets/images/alluri-hero.svg" alt="Alluri Sitarama Raju Statue" class="hero-statue-img">
       </div>
 
-      <h1 class="hero-title">
-        Discover the Pristine Beauty & Heritage of <span class="gold-highlight">Alluri Wonders</span>
-      </h1>
-
-      <p class="hero-subtitle">
-        Immerse yourself in misty hilltops of Lambasingi, limestone caves of Borra, roaring waterfalls, and support indigenous tribal farmers through direct authentic commerce.
-      </p>
-
-      <!-- 4 Action CTAs -->
-      <div class="hero-cta-grid">
-        <a href="#tourism" class="btn btn-primary btn-lg">
-          <span>🏞️</span> Explore Tourism
-        </a>
-        <a href="#weather" class="btn btn-outline btn-lg">
-          <span>⛅</span> Live Weather
-        </a>
-        <a href="#marketplace" class="btn btn-gold btn-lg">
-          <span>🛍️</span> Shop Local Products
-        </a>
-        <a href="#map-section" class="btn btn-outline btn-lg">
-          <span>🗺️</span> View Interactive Map
-        </a>
-      </div>
-
-      <!-- Live KPI Stat Cards -->
-      <div class="hero-stats-row">
-        <div class="stat-card">
-          <div class="stat-number">35+</div>
-          <div class="stat-label">Scenic Tourist Destinations</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">12,400+</div>
-          <div class="stat-label">Registered Tribal Farmers</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">100%</div>
-          <div class="stat-label">Organic & GI-Tagged Produce</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">4.9 ★</div>
-          <div class="stat-label">Visitor Satisfaction Rating</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       SECTION 1: LIVE WEATHER DASHBOARD
-       ========================================================================== -->
-  <section class="weather-section" id="weather">
-    <div class="container weather-container">
-      <div class="section-header">
-        <div class="section-tag tag-gold">
-          <span>⛅</span> Real-Time Meteorological Station
-        </div>
-        <h2 class="section-title">
-          Live Weather Across <span class="highlight-emerald">Alluri Agency Hills</span>
-        </h2>
-        <p class="section-desc">
-          Plan your ghat journey with real-time temperature, mountain mist conditions, rainfall gauges, and multi-day meteorological forecasts.
-        </p>
-      </div>
-
-      <!-- Station Tabs -->
-      <div class="weather-tabs" id="weather-station-tabs">
-        <!-- Rendered by WeatherModule -->
-      </div>
-
-      <!-- Weather Display Grid -->
-      <div class="weather-display-grid">
-        <!-- Main Weather Hero Card -->
-        <div class="glass-card weather-main-card">
-          <div class="weather-station-header">
+      <!-- 2. Center-Right Card: Live Weather Gauge -->
+      <div class="dashboard-card" id="weather-card">
+        <div class="card-header-row">
+          <div class="card-title-group">
+            <span style="color:#22c55e;">●</span>
             <div>
-              <h3 class="weather-station-title" id="weather-station-name">Araku Valley</h3>
-              <div class="weather-station-alt" id="weather-station-alt">Elevation: 911m • ASR District, AP</div>
-            </div>
-            <div class="badge badge-emerald">Live Telemetry</div>
-          </div>
-
-          <div class="weather-temp-hero">
-            <div class="weather-temp-degree" id="weather-temp-val">21°C</div>
-            <div class="weather-temp-meta">
-              <div class="weather-cond-badge" id="weather-cond-text">Partly Cloudy</div>
-              <div class="weather-range" id="weather-temp-range">H: 26°C  L: 14°C</div>
+              <div class="card-title-text">Live Weather</div>
+              <div class="card-location-sub">📍 Paderu, Alluri District</div>
             </div>
           </div>
-
-          <div class="weather-source-tag" id="weather-data-source">
-            <span style="color:#10b981;">●</span> Live Satellite & Station Feed (Open-Meteo)
+          <div class="card-datetime-stamp" id="weather-clock">
+            Sun, 12 Mar 2026 | 11:21 AM
           </div>
         </div>
 
-        <!-- Atmospheric Parameters & 5-Day Forecast -->
-        <div class="weather-metrics-panel">
-          <div class="weather-params-grid">
-            <div class="weather-param-item">
-              <div class="weather-param-icon">💧</div>
-              <div class="weather-param-val" id="weather-val-humidity">68%</div>
-              <div class="weather-param-label">Humidity</div>
-            </div>
-            <div class="weather-param-item">
-              <div class="weather-param-icon">🍃</div>
-              <div class="weather-param-val" id="weather-val-wind">9 km/h</div>
-              <div class="weather-param-label">Wind Speed</div>
-            </div>
-            <div class="weather-param-item">
-              <div class="weather-param-icon">🌧️</div>
-              <div class="weather-param-val" id="weather-val-rainfall">0.0 mm</div>
-              <div class="weather-param-label">Rainfall</div>
-            </div>
-            <div class="weather-param-item">
-              <div class="weather-param-icon">⏲️</div>
-              <div class="weather-param-val" id="weather-val-pressure">1014 hPa</div>
-              <div class="weather-param-label">Pressure</div>
-            </div>
-          </div>
+        <!-- Semi-Circular Speedometer Gauge -->
+        <div class="weather-gauge-container">
+          <svg class="gauge-svg" viewBox="0 0 200 110">
+            <defs>
+              <linearGradient id="gaugeRainbowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="35%" stop-color="#22c55e"/>
+                <stop offset="70%" stop-color="#eab308"/>
+                <stop offset="100%" stop-color="#f97316"/>
+              </linearGradient>
+            </defs>
+            <!-- Background Arc -->
+            <path class="gauge-bg-arc" d="M 20 95 A 80 80 0 0 1 180 95"/>
+            <!-- Value Progress Arc -->
+            <path id="gauge-val-arc" class="gauge-val-arc" d="M 20 95 A 80 80 0 0 1 180 95"/>
+          </svg>
 
-          <!-- 5-Day Forecast Strip -->
-          <div class="weather-forecast-strip">
-            <div class="forecast-header">
-              <span>📅</span> 5-Day Regional Hill Forecast
-            </div>
-            <div class="forecast-row" id="weather-forecast-list">
-              <!-- Rendered dynamically -->
-            </div>
+          <!-- Inside Gauge Temperature Display -->
+          <div class="gauge-inner-data">
+            <div style="font-size:1.1rem; margin-bottom:-4px;">⛅</div>
+            <div class="gauge-temp-number" id="gauge-temp-display">24°C</div>
+            <div class="gauge-cond-text" id="gauge-cond-display">Partly Cloudy</div>
+            <div class="gauge-feels-sub" id="gauge-feels-display">Feels like 26°C</div>
+          </div>
+        </div>
+
+        <!-- 4 Metric Strip -->
+        <div class="weather-metrics-strip">
+          <div class="weather-metric-col">
+            <div id="weather-humidity-val">68%</div>
+            <div>Humidity</div>
+          </div>
+          <div class="weather-metric-col">
+            <div id="weather-wind-val">12 km/h</div>
+            <div>Wind Speed</div>
+          </div>
+          <div class="weather-metric-col">
+            <div id="weather-rain-val">0 mm</div>
+            <div>Rain Chance</div>
+          </div>
+          <div class="weather-metric-col">
+            <div id="weather-pressure-val">1013 hPa</div>
+            <div>Pressure</div>
           </div>
         </div>
       </div>
+
+      <!-- 3. Right Card: Explore Alluri on Map -->
+      <div class="dashboard-card" id="map-card">
+        <div class="card-header-row">
+          <div class="card-title-group">
+            <span style="font-size:1.1rem; color:#22c55e;">🗺️</span>
+            <div class="card-title-text">Explore Alluri on Map</div>
+          </div>
+          <span class="card-action-link" onclick="MapModule.flyToDestination('araku-valley')">
+            View Full Map &gt;
+          </span>
+        </div>
+
+        <!-- Mini Map Viewport -->
+        <div class="mini-map-viewport">
+          <div id="alluri-map"></div>
+        </div>
+
+        <!-- Map Filter Pill Buttons -->
+        <div class="map-filter-tags-row">
+          <button class="map-tag-btn active" onclick="MapModule.filterMarkers('all', this)">Tourist Places</button>
+          <button class="map-tag-btn" onclick="MapModule.filterMarkers('waterfalls', this)">Waterfalls</button>
+          <button class="map-tag-btn" onclick="MapModule.filterMarkers('viewpoints', this)">Viewpoints</button>
+          <button class="map-tag-btn" onclick="MapModule.filterMarkers('tribal', this)">Tribal Villages</button>
+          <button class="map-tag-btn" style="border-color:#f59e0b; color:#fbbf24;" onclick="MapModule.flyToDestination('pedhabayalu-ytc')">⭐ YTC Pedhabayalu</button>
+        </div>
+      </div>
+
     </div>
-  </section>
 
-  <!-- ==========================================================================
-       SECTION 2: INTERACTIVE TOURIST MAP (LEAFLET + OSM)
-       ========================================================================== -->
-  <section class="map-section" id="map-section">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">
-          <span>🗺️</span> Interactive GIS Navigation
-        </div>
-        <h2 class="section-title">
-          Explore Alluri on the <span class="highlight-gold">Regional Map</span>
-        </h2>
-        <p class="section-desc">
-          Navigate breathtaking destinations across the Eastern Ghats. Click markers to view route distances, elevation, and plan your itinerary.
-        </p>
-      </div>
+    <!-- ======================================================================
+         TIER 2: TOP TOURIST PLACES (72%) + WEEKLY MARKET TRENDS (28%)
+         ====================================================================== -->
+    <div class="tier2-dashboard-row" id="tourist-places">
 
-      <div class="map-card-wrapper">
-        <div class="map-control-bar">
-          <div class="map-filter-group">
-            <button class="map-filter-btn active" data-category="all">All Destinations</button>
-            <button class="map-filter-btn" data-category="waterfalls">Waterfalls</button>
-            <button class="map-filter-btn" data-category="caves">Caves & Geology</button>
-            <button class="map-filter-btn" data-category="valleys">Valleys & Hills</button>
-            <button class="map-filter-btn" data-category="heritage">Tribal Culture & Skills</button>
-            <button class="map-filter-btn" style="border-color:#f59e0b; color:#fde047; background:rgba(245,158,11,0.15); font-weight:700;" onclick="MapModule.flyToDestination('pedhabayalu-ytc')">
-              ⭐ Focus YTC Pedhabayalu
-            </button>
+      <!-- Left: Top Tourist Places Carousel -->
+      <div class="tourist-carousel-card">
+        <div class="card-header-row">
+          <div class="card-title-group">
+            <span style="font-size:1.1rem; color:#22c55e;">🏞️</span>
+            <div class="card-title-text">Top Tourist Places in Alluri</div>
           </div>
-
-          <div class="map-actions">
-            <button class="btn btn-outline btn-sm" onclick="MapModule.resetView()">
-              <span>🎯</span> Recenter Map
-            </button>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span class="card-action-link" onclick="TourismModule.openDestinationModal('araku-valley')">
+              View All &gt;
+            </span>
+            <div class="carousel-nav-arrows">
+              <button class="arrow-circle-btn" onclick="TourismModule.scrollCarousel(-1)">&lt;</button>
+              <button class="arrow-circle-btn" onclick="TourismModule.scrollCarousel(1)">&gt;</button>
+            </div>
           </div>
         </div>
 
-        <div id="alluri-map"></div>
+        <!-- Horizontal Destination Cards Strip -->
+        <div class="destinations-horizontal-strip" id="destinations-horizontal-strip">
+          <!-- Rendered dynamically by TourismModule -->
+        </div>
       </div>
+
+      <!-- Right: Weekly Market Trends Table -->
+      <div class="market-trends-card" id="market-trends">
+        <div class="card-header-row">
+          <div class="card-title-group">
+            <span style="font-size:1.1rem; color:#f59e0b;">📈</span>
+            <div class="card-title-text">Weekly Market Trends</div>
+          </div>
+          <span class="card-action-link" onclick="Utils.showToast('GCC & APMC Paderu weekly benchmark rates', 'info')">
+            Price Tracker &gt;
+          </span>
+        </div>
+
+        <table class="market-trends-table">
+          <thead>
+            <tr>
+              <th>Produce</th>
+              <th>Today Price</th>
+              <th>Trend</th>
+            </tr>
+          </thead>
+          <tbody id="market-trends-tbody">
+            <!-- Rendered dynamically by MarketplaceModule -->
+          </tbody>
+        </table>
+      </div>
+
     </div>
-  </section>
 
-  <!-- ==========================================================================
-       SECTION 3: TOP TOURIST PLACES
-       ========================================================================== -->
-  <section class="tourism-section" id="tourism">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag tag-gold">
-          <span>🏞️</span> Curated Attractions
+    <!-- ======================================================================
+         TIER 3: SHOP LOCAL PRODUCTS (Sidebar + Center Products + Cart)
+         ====================================================================== -->
+    <div class="tier3-dashboard-row" id="local-products">
+
+      <!-- 1. Left Sidebar Categories -->
+      <aside class="category-sidebar-card">
+        <div class="sidebar-title">
+          <span>🛍️</span> Shop Local Products
         </div>
-        <h2 class="section-title">
-          Top Scenic Places in <span class="highlight-emerald">Alluri District</span>
-        </h2>
-        <p class="section-desc">
-          From the million-year-old subterranean wonders of Borra Caves to sunrise over clouds at Vanjangi Hills, experience pristine Eastern Ghats nature.
-        </p>
-
-        <!-- Category filter pills -->
-        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:24px;">
-          <button class="dest-filter-pill map-filter-btn active" data-category="all">All Places</button>
-          <button class="dest-filter-pill map-filter-btn" data-category="waterfalls">Waterfalls</button>
-          <button class="dest-filter-pill map-filter-btn" data-category="caves">Caves & Geology</button>
-          <button class="dest-filter-pill map-filter-btn" data-category="valleys">Valleys & Hill Stations</button>
-          <button class="dest-filter-pill map-filter-btn" data-category="heritage">Heritage & Eco Camps</button>
+        <div class="sidebar-cat-list" id="sidebar-categories-list">
+          <!-- Rendered dynamically by MarketplaceModule -->
         </div>
-      </div>
+      </aside>
 
-      <div class="destinations-grid" id="destinations-grid">
-        <!-- Rendered by TourismModule -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       SECTION 4: WEEKLY MARKET TRENDS (APMC / GCC BENCHMARK)
-       ========================================================================== -->
-  <section class="market-trends-section" id="market-trends">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">
-          <span>📈</span> APMC & Tribal Market Intelligence
-        </div>
-        <h2 class="section-title">
-          Weekly Produce <span class="highlight-gold">Market Trends</span>
-        </h2>
-        <p class="section-desc">
-          Empowering local farmers and buyers with transparent regional market pricing. Track wholesale and retail rates across Paderu and Araku mandals.
-        </p>
-        <div class="market-notice-pill">
-          <span>ℹ️</span> Benchmark sample data connected to Girijan Co-operative Corporation (GCC) & Rythu Bazar guidelines
-        </div>
-      </div>
-
-      <div class="market-grid" id="market-trends-grid">
-        <!-- Rendered dynamically by MarketplaceModule -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       SECTION 5: LOCAL PRODUCTS MARKETPLACE
-       ========================================================================== -->
-  <section class="marketplace-section" id="marketplace">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag tag-gold">
-          <span>🛍️</span> 100% Direct From Tribal Farmers
-        </div>
-        <h2 class="section-title">
-          Local Products <span class="highlight-emerald">Marketplace</span>
-        </h2>
-        <p class="section-desc">
-          Buy authentic GI-Tagged Araku Valley Coffee, high-curcumin Paderu Turmeric, raw forest rock-bee honey, and handmade tribal bamboo crafts with 0% middlemen markup.
-        </p>
-      </div>
-
-      <!-- Marketplace Filter & Sorting Toolbar -->
-      <div class="marketplace-toolbar">
-        <div class="category-tabs-row" id="marketplace-category-tabs">
-          <!-- Rendered by MarketplaceModule -->
-        </div>
-
-        <div class="marketplace-filter-bar">
-          <div class="filter-left-count" id="products-showing-count">
-            Showing authentic local products
+      <!-- 2. Center Products Marketplace -->
+      <main class="marketplace-center-pane">
+        <div class="marketplace-top-filter-bar">
+          <div class="market-cat-pills-group" id="marketplace-cat-pills">
+            <!-- Rendered dynamically by MarketplaceModule -->
           </div>
 
-          <div class="filter-controls-group">
-            <input type="text" id="marketplace-search-input" class="form-input" style="max-width:240px; padding:8px 14px; font-size:0.85rem;" placeholder="Search products...">
-            <select id="marketplace-sort-select" class="sort-select">
-              <option value="featured">Featured Picks</option>
-              <option value="price-low">Price: Low to High</option>
-              <option value="price-high">Price: High to Low</option>
-              <option value="rating">Highest Rated</option>
+          <div class="market-search-sort-group">
+            <input type="text" id="market-search-box" class="market-mini-search" placeholder="🔍 Search products...">
+            <select id="market-sort-select" class="market-mini-sort">
+              <option value="featured">Sort by: Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
             </select>
           </div>
         </div>
-      </div>
 
-      <!-- Products Grid -->
-      <div class="products-grid" id="products-grid">
-        <!-- Rendered by MarketplaceModule -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       SECTION 6: LOCAL EMPLOYMENT & COMMUNITY HUB
-       ========================================================================== -->
-  <section class="employment-section" id="employment">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">
-          <span>🤝</span> Rural Empowerment & Employment
+        <!-- 6 Crisp White Product Cards (matching reference screenshot) -->
+        <div class="white-products-grid" id="white-products-grid">
+          <!-- Rendered dynamically by MarketplaceModule -->
         </div>
-        <h2 class="section-title">
-          Join the <span class="highlight-gold">Alluri Community Network</span>
-        </h2>
-        <p class="section-desc">
-          Creating dignified sustainable livelihoods for tribal youth, farmers, women self-help groups, and eco-tour guides across Alluri Sitarama Raju district.
-        </p>
-      </div>
+      </main>
 
-      <div class="employment-grid" id="employment-roles-grid">
-        <!-- Rendered dynamically by SellerEmploymentModule -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       SECTION 7: ABOUT US & CULTURAL HERITAGE
-       ========================================================================== -->
-  <section class="section" id="about" style="padding:90px 0;">
-    <div class="container">
-      <div class="glass-card" style="padding:48px 36px; background:linear-gradient(135deg, rgba(16,42,27,0.85), rgba(7,21,13,0.95)); border:1px solid var(--border-medium);">
-        <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center;">
-          <div>
-            <div class="section-tag tag-gold">
-              <span>🏛️</span> Heritage & Mission
-            </div>
-            <h2 style="font-size:2.2rem; margin-bottom:18px;">
-              Honoring Freedom Legend <span class="highlight-gold">Alluri Sitarama Raju</span>
-            </h2>
-            <p style="margin-bottom:16px; font-size:1.02rem; line-height:1.7;">
-              Our district bears the celebrated name of <strong>Manyam Veerudu Alluri Sitarama Raju</strong>, who rallied tribal communities against colonial forest exploitation during the historic Rampa Rebellion of 1922.
-            </p>
-            <p style="margin-bottom:24px; font-size:0.95rem; line-height:1.7; color:#cbd5e1;">
-              <strong>ALLURI WONDERS</strong> continues that legacy of tribal self-reliance and forest stewardship. By merging sustainable eco-tourism with transparent digital direct-to-consumer commerce, we guarantee that revenue flows directly back into the indigenous villages of the Eastern Ghats.
-            </p>
-            <div style="display:flex; gap:16px; flex-wrap:wrap;">
-              <a href="#marketplace" class="btn btn-primary">Support Tribal Farmers</a>
-              <a href="#tourism" class="btn btn-outline">Explore Heritage Spots</a>
-            </div>
+      <!-- 3. Right Cart Card: Your Cart (3) -->
+      <aside class="dashboard-cart-card">
+        <div class="cart-card-header">
+          <div class="cart-card-title">
+            <span>🛒</span> <span id="cart-header-count">Your Cart (3)</span>
           </div>
-          <div style="position:relative;">
-            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80" 
-                 alt="Eastern Ghats Heritage" 
-                 style="border-radius:var(--radius-xl); border:1px solid var(--border-medium); box-shadow:var(--shadow-lg); width:100%; height:360px; object-fit:cover;">
-            <div style="position:absolute; bottom:-16px; left:20px; right:20px; background:rgba(8,23,14,0.92); border:1px solid var(--gold-400); border-radius:12px; padding:12px 18px; backdrop-filter:blur(10px);">
-              <span style="color:#f59e0b; font-weight:700; font-size:0.85rem;">Did You Know?</span>
-              <p style="font-size:0.8rem; color:#f8fafc; margin-top:2px;">Araku Valley Coffee won the prestigious Gold Medal for Best Coffee at the World Cup des Cafes in Paris!</p>
-            </div>
-          </div>
+          <span class="cart-clear-link" onclick="CartModule.clearCart()">Clear Cart</span>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ==========================================================================
-       SHOPPING CART SLIDE-OUT DRAWER
-       ========================================================================== -->
-  <div class="cart-drawer-overlay" id="cart-drawer-overlay" onclick="CartModule.closeDrawer()"></div>
-  <aside class="cart-drawer" id="cart-drawer">
-    <div class="cart-drawer-header">
-      <h3 class="cart-drawer-title">
-        <span>🛒</span> Your Shopping Cart
-      </h3>
-      <button class="cart-close-btn" onclick="CartModule.closeDrawer()">&times;</button>
-    </div>
-
-    <!-- Empty State -->
-    <div class="cart-empty-state" id="cart-drawer-empty">
-      <div class="cart-empty-icon">🌿</div>
-      <h4 style="color:#f8fafc; margin-bottom:6px;">Your cart is empty</h4>
-      <p style="font-size:0.9rem; margin-bottom:20px;">Explore authentic Araku coffee, wild forest honey, and organic hill spices.</p>
-      <button class="btn btn-primary btn-sm" onclick="CartModule.closeDrawer(); window.location.hash='#marketplace';">
-        Browse Marketplace &rarr;
-      </button>
-    </div>
-
-    <!-- Items List -->
-    <div class="cart-drawer-body" id="cart-drawer-items">
-      <!-- Rendered by CartModule -->
-    </div>
-
-    <!-- Drawer Footer -->
-    <div class="cart-drawer-footer" id="cart-drawer-footer" style="display:none;">
-      <div>
-        <div class="free-shipping-bar">
-          <div class="free-shipping-progress" id="free-shipping-progress" style="width:0%;"></div>
+        <!-- Compact Cart Items List -->
+        <div class="cart-items-list-compact" id="dashboard-cart-items">
+          <!-- Rendered dynamically by CartModule -->
         </div>
-        <div style="font-size:0.75rem; color:#cbd5e1; text-align:center;" id="free-shipping-notice">
-          Add items to unlock FREE Delivery
+
+        <!-- Total Row & Checkout Button -->
+        <div class="cart-card-total-row">
+          <span class="cart-total-label">Total</span>
+          <span class="cart-total-value" id="dashboard-cart-total">₹154</span>
+        </div>
+
+        <button class="btn-proceed-checkout" onclick="CartModule.openCheckout()">
+          Proceed to Checkout &rarr;
+        </button>
+      </aside>
+
+    </div>
+
+    <!-- ======================================================================
+         TIER 4: 5 TRUST BADGES BOTTOM BAR
+         ====================================================================== -->
+    <div class="trust-badges-bar">
+      <div class="trust-badge-item">
+        <div class="trust-badge-icon">🌾</div>
+        <div>
+          <div class="trust-badge-text-title">Fresh from Tribal Farmers</div>
+          <div class="trust-badge-text-desc">Directly to Your Door</div>
         </div>
       </div>
 
-      <div class="cart-summary-line">
-        <span>Produce Subtotal:</span>
-        <strong id="cart-summary-subtotal">₹0</strong>
+      <div class="trust-badge-item">
+        <div class="trust-badge-icon">🤝</div>
+        <div>
+          <div class="trust-badge-text-title">Support Tribal & Local Communities</div>
+          <div class="trust-badge-text-desc">Empower rural livelihoods</div>
+        </div>
       </div>
 
-      <div class="cart-summary-line line-farmer-fund">
-        <span>🌱 Tribal Farmer Welfare (1%):</span>
-        <strong id="cart-summary-fund">+ ₹0</strong>
+      <div class="trust-badge-item">
+        <div class="trust-badge-icon">💳</div>
+        <div>
+          <div class="trust-badge-text-title">Multiple Payment Options</div>
+          <div class="trust-badge-text-desc">UPI • Card • Cash on Delivery</div>
+        </div>
       </div>
 
-      <div class="cart-summary-line">
-        <span>Rural Express Delivery:</span>
-        <strong id="cart-summary-shipping">FREE</strong>
+      <div class="trust-badge-item">
+        <div class="trust-badge-icon">🔒</div>
+        <div>
+          <div class="trust-badge-text-title">Secure & Safe Shopping</div>
+          <div class="trust-badge-text-desc">Your Trust, Our Priority</div>
+        </div>
       </div>
 
-      <div class="cart-summary-line line-total">
-        <span>Grand Total:</span>
-        <span class="total-amount" id="cart-summary-total">₹0</span>
+      <div class="trust-badge-item">
+        <div class="trust-badge-icon">🌿</div>
+        <div>
+          <div class="trust-badge-text-title">Eco-Friendly Packaging</div>
+          <div class="trust-badge-text-desc">For a Greener Tomorrow</div>
+        </div>
       </div>
-
-      <button class="btn btn-gold btn-lg" style="width:100%;" onclick="CheckoutModule.openCheckout()">
-        Proceed to Checkout &rarr;
-      </button>
     </div>
-  </aside>
 
-  <!-- ==========================================================================
-       MODAL 1: DESTINATION DETAIL MODAL
-       ========================================================================== -->
+  </div>
+
+  <!-- ======================================================================
+       MODALS: DESTINATION DETAILS, AUTH, CHECKOUT, ORDERS
+       ====================================================================== -->
+  <!-- 1. Destination Details Modal -->
   <div class="modal-backdrop" id="destination-detail-modal">
     <div class="modal-window">
       <div class="modal-header">
@@ -538,16 +401,13 @@
         </h3>
         <button class="modal-close-btn" onclick="TourismModule.closeDestinationModal()">&times;</button>
       </div>
-
       <div class="modal-body">
         <img src="" alt="" class="dest-modal-img" id="dest-modal-img">
         <div class="dest-detail-tags">
           <span class="badge badge-gold" id="dest-modal-tag"></span>
           <span class="badge badge-emerald" id="dest-modal-cat"></span>
         </div>
-
         <p id="dest-modal-desc" style="font-size:1rem; line-height:1.7; margin-bottom:16px;"></p>
-
         <div class="dest-info-grid">
           <div class="dest-info-box">
             <h5>Distance from Vizag</h5>
@@ -570,39 +430,30 @@
             <p id="dest-modal-reach" style="font-size:0.85rem; font-weight:normal;"></p>
           </div>
         </div>
-
         <div class="dest-highlights-box">
           <h4>🌟 Key Highlights & Experiences</h4>
           <ul id="dest-modal-highlights"></ul>
         </div>
       </div>
-
       <div class="modal-footer">
         <button class="btn btn-outline" onclick="TourismModule.closeDestinationModal()">Close</button>
-        <button class="btn btn-gold" id="dest-modal-guide-btn">Book Local Certified Guide</button>
+        <button class="btn btn-gold" onclick="TourismModule.closeDestinationModal(); SellerEmploymentModule.openGuideBookingModal(document.getElementById('dest-modal-title').textContent)">Book Certified Guide</button>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       MODAL 2: USER AUTHENTICATION (LOGIN / REGISTER / ROLES)
-       ========================================================================== -->
+  <!-- 2. Auth Modal -->
   <div class="modal-backdrop" id="auth-modal">
-    <div class="modal-window" style="max-width:520px;">
+    <div class="modal-window" style="max-width:500px;">
       <div class="modal-header">
-        <h3 class="modal-title">
-          <span>👤</span> Account Portal
-        </h3>
+        <h3 class="modal-title"><span>👤</span> Account Portal</h3>
         <button class="modal-close-btn" onclick="AuthModule.closeAuthModal()">&times;</button>
       </div>
-
       <div class="modal-body">
         <div class="auth-tabs">
           <button class="auth-tab-btn active" id="tab-btn-login" onclick="AuthModule.switchTab('login')">Sign In</button>
-          <button class="auth-tab-btn" id="tab-btn-signup" onclick="AuthModule.switchTab('signup')">Register Account</button>
+          <button class="auth-tab-btn" id="tab-btn-signup" onclick="AuthModule.switchTab('signup')">Register</button>
         </div>
-
-        <!-- Login Form -->
         <form id="auth-login-form" onsubmit="AuthModule.handleLogin(event)">
           <div class="form-group">
             <label class="form-label">Email or Mobile Number</label>
@@ -614,125 +465,62 @@
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Sign In to Account</button>
         </form>
-
-        <!-- Sign Up Form -->
-        <form id="auth-signup-form" style="display:none;" onsubmit="AuthModule.handleSignup(event)">
-          <div class="form-group">
-            <label class="form-label">Select Your Account Type</label>
-            <div class="role-selector-grid">
-              <label class="role-radio-label">
-                <input type="radio" name="user-role" value="tourist" checked>
-                <span>🎒 Tourist / Buyer</span>
-              </label>
-              <label class="role-radio-label">
-                <input type="radio" name="user-role" value="farmer">
-                <span>🌾 Farmer / Seller</span>
-              </label>
-              <label class="role-radio-label">
-                <input type="radio" name="user-role" value="guide">
-                <span>🧭 Tour Guide</span>
-              </label>
-              <label class="role-radio-label">
-                <input type="radio" name="user-role" value="delivery">
-                <span>🚚 Delivery Partner</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Full Name</label>
-            <input type="text" id="signup-name" class="form-input" placeholder="Enter full name" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Email Address</label>
-            <input type="email" id="signup-email" class="form-input" placeholder="you@domain.com" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Mobile Number</label>
-            <input type="tel" id="signup-phone" class="form-input" placeholder="10-digit mobile" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Create Secure Password</label>
-            <input type="password" id="signup-password" class="form-input" placeholder="Minimum 6 characters" required>
-          </div>
-
-          <button type="submit" class="btn btn-gold" style="width:100%; margin-top:10px;">Create Free Account</button>
-        </form>
-
-        <!-- Demo Quick Sign-in Shortcuts -->
-        <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border-subtle); text-align:center;">
-          <div style="font-size:0.75rem; color:#94a3b8; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;">
-            Quick Demo Sign-in
-          </div>
+        <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border-subtle); text-align:center;">
+          <div style="font-size:0.75rem; color:#94a3b8; margin-bottom:8px;">1-Click Quick Demo Sign-In:</div>
           <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-outline btn-sm" onclick="AuthModule.quickDemoLogin('tourist')">🎒 Tourist</button>
-            <button class="btn btn-outline btn-sm" onclick="AuthModule.quickDemoLogin('farmer')">🌾 Tribal Farmer</button>
-            <button class="btn btn-outline btn-sm" onclick="AuthModule.quickDemoLogin('guide')">🧭 Eco-Guide</button>
-            <button class="btn btn-outline btn-sm" onclick="AuthModule.quickDemoLogin('admin')">⚙️ Admin</button>
+            <button class="btn btn-outline btn-sm" onclick="AuthModule.quickDemoLogin('farmer')">🌾 Farmer</button>
+            <button class="btn btn-outline btn-sm" onclick="AuthModule.quickDemoLogin('guide')">🧭 Guide</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       MODAL 3: CHECKOUT & DELIVERY MODAL
-       ========================================================================== -->
+  <!-- 3. Checkout Modal -->
   <div class="modal-backdrop" id="checkout-modal">
     <div class="modal-window">
       <div class="modal-header">
-        <h3 class="modal-title">
-          <span>📦</span> Direct Delivery Checkout
-        </h3>
+        <h3 class="modal-title"><span>📦</span> Direct Delivery Checkout</h3>
         <button class="modal-close-btn" onclick="CheckoutModule.closeCheckout()">&times;</button>
       </div>
-
       <div class="modal-body">
         <form id="checkout-form" onsubmit="CheckoutModule.processOrder(event)">
-          <h4 style="color:#34d399; margin-bottom:14px; font-size:1.05rem;">1. Delivery Destination</h4>
-
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
             <div class="form-group">
-              <label class="form-label">Full Recipient Name *</label>
-              <input type="text" id="checkout-name" class="form-input" placeholder="Receiver's name" required>
+              <label class="form-label">Recipient Name *</label>
+              <input type="text" id="checkout-name" class="form-input" placeholder="Full name" required>
             </div>
             <div class="form-group">
-              <label class="form-label">10-Digit Mobile Number *</label>
-              <input type="tel" id="checkout-phone" class="form-input" placeholder="e.g. 9848012345" required>
+              <label class="form-label">Mobile Number *</label>
+              <input type="tel" id="checkout-phone" class="form-input" placeholder="10-digit number" required>
             </div>
           </div>
-
           <div class="form-group">
-            <label class="form-label">Street Address / Hotel / Resort *</label>
-            <input type="text" id="checkout-address" class="form-input" placeholder="Door No, Resort name, Street" required>
+            <label class="form-label">Street Address / Hotel *</label>
+            <input type="text" id="checkout-address" class="form-input" placeholder="Door No, Street, Landmark" required>
           </div>
-
           <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:14px;">
             <div class="form-group">
-              <label class="form-label">Mandal / Region (ASR District / AP)</label>
+              <label class="form-label">Mandal / District</label>
               <select id="checkout-mandal" class="form-input">
                 <option value="Pedhabayalu">Pedhabayalu (YTC & Agency)</option>
                 <option value="Araku Valley">Araku Valley</option>
                 <option value="Paderu">Paderu Headquarters</option>
-                <option value="Lambasingi / Chintapalle">Lambasingi / Chintapalle</option>
-                <option value="Ananthagiri">Ananthagiri / Borra Caves</option>
-                <option value="Rampachodavaram">Rampachodavaram / Maredumilli</option>
-                <option value="Visakhapatnam">Visakhapatnam (Co-ordinated Dispatch)</option>
-                <option value="Other Andhra Pradesh / Pan-India">Other AP / Pan-India Delivery</option>
+                <option value="Lambasingi">Lambasingi / Chintapalle</option>
+                <option value="Visakhapatnam">Visakhapatnam Dispatch</option>
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">Postal PIN Code *</label>
-              <input type="text" id="checkout-pin" class="form-input" placeholder="e.g. 531149" required>
+              <label class="form-label">PIN Code *</label>
+              <input type="text" id="checkout-pin" class="form-input" placeholder="e.g. 531024" required>
             </div>
           </div>
-
-          <h4 style="color:#f59e0b; margin:20px 0 14px; font-size:1.05rem;">2. Select Payment Method</h4>
-
-          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-bottom:20px;">
+          <h4 style="color:#f59e0b; margin:16px 0 10px;">Payment Method</h4>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:16px;">
             <label class="role-radio-label">
               <input type="radio" name="payment-method" value="upi" checked>
-              <span>📱 UPI (GPay/PhonePe)</span>
+              <span>📱 UPI / GPay</span>
             </label>
             <label class="role-radio-label">
               <input type="radio" name="payment-method" value="cod">
@@ -743,315 +531,101 @@
               <span>💳 RuPay / Cards</span>
             </label>
           </div>
-
-          <!-- Order Summary in Checkout -->
-          <div style="background:rgba(14,37,23,0.6); padding:16px; border-radius:12px; border:1px solid var(--border-subtle); margin-bottom:20px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.9rem;">
-              <span>Produce Subtotal:</span>
-              <strong id="checkout-subtotal">₹0</strong>
-            </div>
-            <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.85rem; color:#10b981;">
-              <span>Tribal Welfare Contribution (1%):</span>
-              <strong id="checkout-fund">+ ₹0</strong>
-            </div>
-            <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.9rem;">
-              <span>Express Delivery:</span>
-              <strong id="checkout-shipping">FREE</strong>
-            </div>
-            <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:800; border-top:1px solid var(--border-subtle); padding-top:8px;">
-              <span>Total Payable:</span>
-              <span style="color:#f59e0b;" id="checkout-grand-total">₹0</span>
-            </div>
-          </div>
-
           <button type="submit" class="btn btn-gold btn-lg" style="width:100%;">Confirm & Place Order 🌿</button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       MODAL 4: ORDER SUCCESS CONFIRMATION
-       ========================================================================== -->
+  <!-- 4. Order Success Modal -->
   <div class="modal-backdrop" id="order-success-modal">
-    <div class="modal-window" style="max-width:540px; text-align:center;">
-      <div class="modal-body" style="padding:40px 28px;">
-        <div style="width:68px; height:68px; border-radius:50%; background:rgba(16,185,129,0.2); border:2px solid var(--emerald-400); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 18px; color:var(--emerald-400);">
-          ✓
-        </div>
-
-        <h3 style="font-size:1.6rem; color:#f8fafc; margin-bottom:8px;">Order Placed Successfully!</h3>
-        <p style="font-size:0.95rem; color:#cbd5e1; margin-bottom:24px;">
-          Thank you for directly empowering tribal farmers in Alluri Sitarama Raju District.
+    <div class="modal-window" style="max-width:500px; text-align:center;">
+      <div class="modal-body" style="padding:36px 24px;">
+        <div style="font-size:3rem; margin-bottom:10px;">🎉</div>
+        <h3 style="color:#ffffff; margin-bottom:6px;">Order Placed Successfully!</h3>
+        <p style="font-size:0.9rem; color:#cbd5e1; margin-bottom:20px;">
+          Empowering local tribal farmers directly in Alluri Sitarama Raju District.
         </p>
-
-        <div style="background:rgba(14,37,23,0.6); border:1px solid var(--border-subtle); border-radius:12px; padding:18px; text-align:left; font-size:0.9rem; margin-bottom:24px;">
-          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-            <span style="color:#94a3b8;">Order Reference:</span>
+        <div style="background:rgba(12,38,22,0.8); border:1px solid var(--border-card); border-radius:10px; padding:14px; text-align:left; font-size:0.85rem; margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="color:#94a3b8;">Order Ref:</span>
             <strong style="color:#f59e0b;" id="success-order-id"></strong>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-            <span style="color:#94a3b8;">Order Date:</span>
-            <span id="success-order-date"></span>
-          </div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-            <span style="color:#94a3b8;">Payment:</span>
-            <span id="success-order-payment"></span>
-          </div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-            <span style="color:#94a3b8;">Delivery Address:</span>
-            <span id="success-order-dest" style="max-width:260px; text-align:right;"></span>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-weight:800; border-top:1px solid var(--border-subtle); padding-top:8px;">
-            <span>Amount Paid:</span>
-            <span style="color:#34d399;" id="success-order-total"></span>
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="color:#94a3b8;">Total Paid:</span>
+            <strong style="color:#22c55e;" id="success-order-total"></strong>
           </div>
         </div>
-
-        <div style="display:flex; gap:12px;">
-          <button class="btn btn-outline" style="flex:1;" onclick="CheckoutModule.closeSuccessModal(); CheckoutModule.openOrdersModal();">
-            View Live Status
-          </button>
-          <button class="btn btn-primary" style="flex:1;" onclick="CheckoutModule.closeSuccessModal()">
-            Done
-          </button>
-        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="CheckoutModule.closeSuccessModal()">Continue Shopping</button>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       MODAL 5: ORDERS HISTORY & LIVE TRACKER
-       ========================================================================== -->
+  <!-- 5. Orders History Modal -->
   <div class="modal-backdrop" id="orders-history-modal">
     <div class="modal-window">
       <div class="modal-header">
-        <h3 class="modal-title">
-          <span>📦</span> My Orders & Rural Delivery Tracker
-        </h3>
+        <h3 class="modal-title"><span>📦</span> My Orders & Tracker</h3>
         <button class="modal-close-btn" onclick="CheckoutModule.closeOrdersModal()">&times;</button>
       </div>
-      <div class="modal-body" id="orders-history-list">
-        <!-- Rendered dynamically -->
-      </div>
+      <div class="modal-body" id="orders-history-list"></div>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       MODAL 6: EMPLOYMENT / FARMER APPLICATION MODAL
-       ========================================================================== -->
+  <!-- 6. Employment / Farmer Onboarding Modal -->
   <div class="modal-backdrop" id="employment-application-modal">
-    <div class="modal-window" style="max-width:580px;">
+    <div class="modal-window" style="max-width:540px;">
       <div class="modal-header">
-        <h3 class="modal-title">
-          <span>🤝</span> Rural Onboarding Application
-        </h3>
+        <h3 class="modal-title"><span>🤝</span> Farmer & Rural Partner Onboarding</h3>
         <button class="modal-close-btn" onclick="SellerEmploymentModule.closeApplicationModal()">&times;</button>
       </div>
-
       <div class="modal-body">
-        <p style="font-size:0.9rem; color:#cbd5e1; margin-bottom:18px;">
-          No digital fees or paperwork needed. Provide basic details and our local Paderu Facilitation Team will contact you in Telugu or your native language.
-        </p>
-
-        <form id="emp-app-form" onsubmit="SellerEmploymentModule.submitApplication(event)">
+        <form onsubmit="SellerEmploymentModule.submitApplication(event)">
           <div class="form-group">
-            <label class="form-label">Role You Wish to Register For *</label>
+            <label class="form-label">Role to Register</label>
             <select id="emp-role-select" class="form-input">
-              <option value="farmer">Tribal Farmer / Crop Producer</option>
-              <option value="guide">Certified Eco-Tourism Guide</option>
-              <option value="delivery">Rural Logistics & Delivery Partner</option>
-              <option value="artisan">Handloom Weaver / Bamboo Artisan</option>
+              <option value="farmer">Tribal Farmer / Producer</option>
+              <option value="guide">Eco-Tourism Guide</option>
+              <option value="artisan">Handloom / Bamboo Artisan</option>
+              <option value="delivery">Rural Delivery Fleet</option>
             </select>
           </div>
-
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
             <div class="form-group">
-              <label class="form-label">Applicant Name *</label>
-              <input type="text" id="emp-app-name" class="form-input" placeholder="Your name" required>
+              <label class="form-label">Full Name *</label>
+              <input type="text" id="emp-app-name" class="form-input" required>
             </div>
             <div class="form-group">
               <label class="form-label">Mobile Contact *</label>
-              <input type="tel" id="emp-app-phone" class="form-input" placeholder="10-digit number" required>
+              <input type="tel" id="emp-app-phone" class="form-input" required>
             </div>
           </div>
-
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
             <div class="form-group">
-              <label class="form-label">Mandal in ASR District *</label>
+              <label class="form-label">Mandal in ASR District</label>
               <select id="emp-app-mandal" class="form-input">
-                <option value="Pedhabayalu">Pedhabayalu (YTC Skill Center)</option>
+                <option value="Pedhabayalu">Pedhabayalu (YTC)</option>
                 <option value="Araku Valley">Araku Valley</option>
-                <option value="Dumbriguda">Dumbriguda</option>
                 <option value="Paderu">Paderu</option>
+                <option value="Dumbriguda">Dumbriguda</option>
                 <option value="Chintapalle">Chintapalle</option>
-                <option value="Ananthagiri">Ananthagiri</option>
-                <option value="Hukumpeta">Hukumpeta</option>
-                <option value="Rampachodavaram">Rampachodavaram</option>
-                <option value="Maredumilli">Maredumilli</option>
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">Village / Habitation *</label>
-              <input type="text" id="emp-app-village" class="form-input" placeholder="Village name" required>
+              <label class="form-label">Village Name *</label>
+              <input type="text" id="emp-app-village" class="form-input" required>
             </div>
           </div>
-
-          <div class="form-group">
-            <label class="form-label">Crops Cultivated / Products / Languages Known</label>
-            <textarea id="emp-app-notes" class="form-input" rows="3" placeholder="e.g. Organic turmeric, coffee beans, Telugu, English trekking guide"></textarea>
-          </div>
-
           <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Submit Registration &rarr;</button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       MODAL 7: GUIDE BOOKING MODAL
-       ========================================================================== -->
-  <div class="modal-backdrop" id="guide-booking-modal">
-    <div class="modal-window" style="max-width:500px;">
-      <div class="modal-header">
-        <h3 class="modal-title">
-          <span>🧭</span> Request Certified Eco-Guide
-        </h3>
-        <button class="modal-close-btn" onclick="SellerEmploymentModule.closeGuideBookingModal()">&times;</button>
-      </div>
-      <div class="modal-body">
-        <form onsubmit="SellerEmploymentModule.submitGuideBooking(event)">
-          <div class="form-group">
-            <label class="form-label">Destination to Visit</label>
-            <input type="text" id="guide-dest-name" class="form-input" readonly>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Your Name *</label>
-            <input type="text" id="guide-booker-name" class="form-input" placeholder="Enter name" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Contact Phone *</label>
-            <input type="tel" id="guide-booker-phone" class="form-input" placeholder="10-digit number" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Planned Date of Visit *</label>
-            <input type="date" id="guide-visit-date" class="form-input" required>
-          </div>
-          <button type="submit" class="btn btn-gold" style="width:100%;">Confirm Guide Request &rarr;</button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       MODAL 8: UNIVERSAL SEARCH OVERLAY
-       ========================================================================== -->
-  <div class="search-overlay" id="search-overlay">
-    <div class="search-modal-box">
-      <div class="search-input-wrap">
-        <span style="font-size:1.4rem;">🔍</span>
-        <input type="text" id="universal-search-input" placeholder="Search Araku, Borra Caves, coffee, honey, spices...">
-        <button id="search-close-btn" style="color:#94a3b8; font-size:1.4rem;">&times;</button>
-      </div>
-      <div class="search-results-list" id="search-results-list">
-        <div style="text-align:center; padding:30px; color:#94a3b8;">
-          Type above to search across all tourism spots and marketplace products.
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       FOOTER
-       ========================================================================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="#hero" class="brand-logo" style="margin-bottom:14px;">
-            <div class="brand-emblem">
-              <img src="assets/images/logo.svg" alt="Emblem" width="34" height="34">
-            </div>
-            <div class="brand-text-wrap">
-              <div class="brand-title">ALLURI <span>WONDERS</span></div>
-              <div class="brand-subtitle">Eastern Ghats • ASR District</div>
-            </div>
-          </a>
-          <p>
-            An official regional initiative dedicated to promoting sustainable tourism, preserving indigenous Eastern Ghats cultural heritage, and generating fair direct commerce for over 12,000+ tribal smallholder farmers.
-          </p>
-          <div class="footer-social-links">
-            <a href="#" class="social-icon-btn" title="Facebook">f</a>
-            <a href="#" class="social-icon-btn" title="Instagram">ig</a>
-            <a href="#" class="social-icon-btn" title="YouTube">yt</a>
-            <a href="#" class="social-icon-btn" title="X / Twitter">x</a>
-          </div>
-        </div>
-
-        <div class="footer-column">
-          <h4>Scenic Tourism</h4>
-          <ul>
-            <li><a href="#tourism" onclick="TourismModule.openDestinationModal('araku-valley')">Araku Valley</a></li>
-            <li><a href="#tourism" onclick="TourismModule.openDestinationModal('borra-caves')">Borra Caves</a></li>
-            <li><a href="#tourism" onclick="TourismModule.openDestinationModal('lambasingi')">Lambasingi Mist</a></li>
-            <li><a href="#tourism" onclick="TourismModule.openDestinationModal('katiki-waterfalls')">Katiki Waterfalls</a></li>
-            <li><a href="#tourism" onclick="TourismModule.openDestinationModal('vanjangi-cloud-hills')">Vanjangi Clouds</a></li>
-            <li><a href="#tourism" onclick="TourismModule.openDestinationModal('chaparai-waterfalls')">Chaparai Cascades</a></li>
-            <li><a href="#map-section" onclick="MapModule.flyToDestination('pedhabayalu-ytc')">⭐ YTC Pedhabayalu</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-column">
-          <h4>Local Commerce</h4>
-          <ul>
-            <li><a href="#marketplace" onclick="MarketplaceModule.filterCategory('coffee')">Araku Arabica Coffee</a></li>
-            <li><a href="#marketplace" onclick="MarketplaceModule.filterCategory('spices')">Paderu Hill Turmeric</a></li>
-            <li><a href="#marketplace" onclick="MarketplaceModule.filterCategory('honey')">Raw Wild Forest Honey</a></li>
-            <li><a href="#marketplace" onclick="MarketplaceModule.filterCategory('millets')">Indigenous Millets</a></li>
-            <li><a href="#marketplace" onclick="MarketplaceModule.filterCategory('tribal-crafts')">Bamboo & Handlooms</a></li>
-            <li><a href="#market-trends">Weekly APMC Trends</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-column">
-          <h4>Helpline & Support</h4>
-          <div class="footer-contact-item">
-            <span>📍</span>
-            <div>ASR District Collectorate & Tourism Desk, Paderu - 531024, AP</div>
-          </div>
-          <div class="footer-contact-item">
-            <span>📞</span>
-            <div>Tourism Toll-Free: 1800-425-4545</div>
-          </div>
-          <div class="footer-contact-item">
-            <span>🌾</span>
-            <div>Farmer Support: +91 8935 252200</div>
-          </div>
-          <div class="footer-contact-item">
-            <span>✉️</span>
-            <div>help@alluriwonders.in</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div>
-          &copy; 2026 ALLURI WONDERS. Dedicated to the People & Heritage of Alluri Sitarama Raju District.
-        </div>
-        <div class="footer-legal-links">
-          <a href="#about">About Initiative</a>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#employment">Join as Partner</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Leaflet JS for OpenStreetMap -->
+  <!-- Leaflet GIS JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
-  <!-- Application Modules -->
+  <!-- Modular Scripts -->
   <script src="js/data.js"></script>
   <script src="js/config.js"></script>
   <script src="js/weather.js"></script>
@@ -1062,6 +636,37 @@
   <script src="js/checkout.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/seller-employment.js"></script>
-  <script src="js/app.js"></script>
+
+  <script>
+    // Global Orchestration
+    document.addEventListener("DOMContentLoaded", () => {
+      WeatherModule.init();
+      MapModule.init();
+      TourismModule.init();
+      MarketplaceModule.init();
+      CartModule.init();
+      CheckoutModule.init();
+      AuthModule.init();
+      SellerEmploymentModule.init();
+    });
+
+    function handleGlobalSearch(event) {
+      if (event.key === "Enter") {
+        const q = event.target.value.toLowerCase().trim();
+        if (q.includes("araku")) {
+          TourismModule.openDestinationModal("araku-valley");
+        } else if (q.includes("pedhabayalu") || q.includes("ytc")) {
+          MapModule.flyToDestination("pedhabayalu-ytc");
+        } else if (q.includes("borra")) {
+          TourismModule.openDestinationModal("borra-caves");
+        } else {
+          document.getElementById("market-search-box").value = q;
+          MarketplaceModule.searchQuery = q;
+          MarketplaceModule.renderProducts();
+          window.location.hash = "#local-products";
+        }
+      }
+    }
+  </script>
 </body>
 </html>

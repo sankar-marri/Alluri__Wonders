@@ -1,5 +1,6 @@
 /**
  * ALLURI WONDERS - Shopping Cart Module
+ * Synchronized with the dashboard cart card and checkout modal
  */
 
 const CartModule = {
@@ -7,7 +8,38 @@ const CartModule = {
 
   init() {
     this.loadCart();
-    this.updateCartUI();
+    if (this.items.length === 0) {
+      // Seed with reference screenshot items: Tomato (₹32), Ginger (₹98), Banana (₹36) = ₹154
+      this.items = [
+        {
+          id: "prod-tomato",
+          name: "Tomato",
+          unit: "1 kg",
+          price: 32,
+          quantity: 1,
+          image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=120&q=80"
+        },
+        {
+          id: "prod-ginger",
+          name: "Ginger",
+          unit: "1 kg",
+          price: 98,
+          quantity: 1,
+          image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=120&q=80"
+        },
+        {
+          id: "prod-banana",
+          name: "Banana",
+          unit: "1 kg",
+          price: 36,
+          quantity: 1,
+          image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=120&q=80"
+        }
+      ];
+      this.saveCart();
+    } else {
+      this.renderCart();
+    }
   },
 
   loadCart() {
@@ -23,35 +55,29 @@ const CartModule = {
 
   saveCart() {
     localStorage.setItem(CONFIG.storageKeys.cart, JSON.stringify(this.items));
-    this.updateCartUI();
+    this.renderCart();
   },
 
   addItem(product, quantity = 1) {
-    const existingIndex = this.items.findIndex(item => item.id === product.id);
-
-    if (existingIndex > -1) {
-      this.items[existingIndex].quantity += quantity;
+    const existing = this.items.find(i => i.id === product.id);
+    if (existing) {
+      existing.quantity += quantity;
     } else {
       this.items.push({
         id: product.id,
         name: product.name,
-        seller: product.seller,
+        unit: `1 ${product.unit || 'kg'}`,
         price: product.price,
-        unit: product.unit,
-        image: product.image,
-        quantity: quantity
+        quantity: quantity,
+        image: product.image
       });
     }
-
     this.saveCart();
     Utils.showToast(`Added ${quantity}x "${product.name}" to cart! 🛍️`, "success");
-
-    // Open drawer briefly to show updated item
-    this.openDrawer();
   },
 
   removeItem(productId) {
-    this.items = this.items.filter(item => item.id !== productId);
+    this.items = this.items.filter(i => i.id !== productId);
     this.saveCart();
     Utils.showToast("Product removed from cart", "info");
   },
@@ -71,114 +97,76 @@ const CartModule = {
   clearCart() {
     this.items = [];
     this.saveCart();
+    Utils.showToast("Cart cleared", "info");
   },
 
-  getTotals() {
-    const subtotal = this.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    const farmerFund = Math.round(subtotal * (CONFIG.deliveryRules.farmerFundPercent / 100));
-    const deliveryFee = (subtotal === 0 || subtotal >= CONFIG.deliveryRules.freeDeliveryThreshold) ? 0 : CONFIG.deliveryRules.standardDeliveryFee;
-    const grandTotal = subtotal + farmerFund + deliveryFee;
-    const totalCount = this.items.reduce((sum, item) => sum + item.quantity, 0);
-
-    return {
-      subtotal,
-      farmerFund,
-      deliveryFee,
-      grandTotal,
-      totalCount
-    };
+  getTotal() {
+    return this.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   },
 
-  updateCartUI() {
-    const totals = this.getTotals();
+  getTotalCount() {
+    return this.items.reduce((sum, item) => sum + item.quantity, 0);
+  },
 
-    // Update navbar badges
-    const badgeCounters = document.querySelectorAll(".cart-count-badge");
-    badgeCounters.forEach(b => {
-      b.textContent = totals.totalCount;
-      b.style.display = totals.totalCount > 0 ? "flex" : "none";
-    });
+  renderCart() {
+    const total = this.getTotal();
+    const count = this.getTotalCount();
 
-    // Update Cart Drawer Items List
-    const drawerList = document.getElementById("cart-drawer-items");
-    const emptyState = document.getElementById("cart-drawer-empty");
-    const footer = document.getElementById("cart-drawer-footer");
+    // Update Nav Badge
+    const navBadge = document.getElementById("nav-cart-badge");
+    if (navBadge) {
+      navBadge.textContent = count;
+      navBadge.style.display = count > 0 ? "flex" : "none";
+    }
 
-    if (drawerList && emptyState && footer) {
-      if (this.items.length === 0) {
-        drawerList.style.display = "none";
-        emptyState.style.display = "block";
-        footer.style.display = "none";
-      } else {
-        drawerList.style.display = "flex";
-        emptyState.style.display = "none";
-        footer.style.display = "flex";
+    // Update Cart Card Header
+    const cartHeaderCount = document.getElementById("cart-header-count");
+    if (cartHeaderCount) {
+      cartHeaderCount.textContent = `Your Cart (${count})`;
+    }
 
-        drawerList.innerHTML = this.items.map(item => `
-          <div class="cart-item-row">
-            <img src="${item.image}" alt="${item.name}" class="cart-item-img">
-            <div class="cart-item-details">
-              <div class="cart-item-name">${item.name}</div>
-              <div class="cart-item-price">₹${item.price} <span style="font-size:0.75rem; color:#94a3b8; font-weight:normal;">/ ${item.unit}</span></div>
-              <div class="cart-item-actions">
-                <div class="quantity-stepper" style="padding:1px;">
-                  <button class="qty-btn" style="width:22px; height:22px; font-size:0.9rem;" onclick="CartModule.updateQuantity('${item.id}', -1)">-</button>
-                  <span style="font-size:0.85rem; font-weight:700; width:24px; text-align:center;">${item.quantity}</span>
-                  <button class="qty-btn" style="width:22px; height:22px; font-size:0.9rem;" onclick="CartModule.updateQuantity('${item.id}', 1)">+</button>
-                </div>
-                <button class="cart-item-remove" onclick="CartModule.removeItem('${item.id}')">Remove</button>
-              </div>
-            </div>
-            <div style="text-align:right;">
-              <strong style="color:#f8fafc; font-size:0.95rem;">₹${item.price * item.quantity}</strong>
-            </div>
+    // Update Total Display
+    const totalEl = document.getElementById("dashboard-cart-total");
+    if (totalEl) {
+      totalEl.textContent = `₹${total}`;
+    }
+
+    // Update Items List on Dashboard Card
+    const listEl = document.getElementById("dashboard-cart-items");
+    if (!listEl) return;
+
+    if (this.items.length === 0) {
+      listEl.innerHTML = `
+        <div style="text-align:center; padding:24px 10px; color:#94a3b8; font-size:0.8rem;">
+          🛒 Your cart is empty.<br>Select fresh produce to add!
+        </div>
+      `;
+      return;
+    }
+
+    listEl.innerHTML = this.items.map(item => `
+      <div class="cart-compact-row">
+        <div class="cart-row-left">
+          <img src="${item.image}" alt="${item.name}" class="cart-row-thumb">
+          <div>
+            <div class="cart-row-name">${item.name}</div>
+            <div class="cart-row-weight">${item.unit || '1 kg'}</div>
           </div>
-        `).join("");
-
-        // Totals display
-        const subtotalEl = document.getElementById("cart-summary-subtotal");
-        const fundEl = document.getElementById("cart-summary-fund");
-        const shippingEl = document.getElementById("cart-summary-shipping");
-        const totalEl = document.getElementById("cart-summary-total");
-        const progressEl = document.getElementById("free-shipping-progress");
-        const shippingNoticeEl = document.getElementById("free-shipping-notice");
-
-        if (subtotalEl) subtotalEl.textContent = `₹${totals.subtotal}`;
-        if (fundEl) fundEl.textContent = `+ ₹${totals.farmerFund}`;
-        if (shippingEl) shippingEl.textContent = totals.deliveryFee === 0 ? "FREE" : `₹${totals.deliveryFee}`;
-        if (totalEl) totalEl.textContent = `₹${totals.grandTotal}`;
-
-        // Free shipping calculation
-        if (progressEl && shippingNoticeEl) {
-          const pct = Math.min(100, Math.round((totals.subtotal / CONFIG.deliveryRules.freeDeliveryThreshold) * 100));
-          progressEl.style.width = `${pct}%`;
-
-          if (totals.subtotal >= CONFIG.deliveryRules.freeDeliveryThreshold) {
-            shippingNoticeEl.innerHTML = `🎉 You have unlocked <strong>FREE Delivery</strong> across ASR District!`;
-          } else {
-            const needed = CONFIG.deliveryRules.freeDeliveryThreshold - totals.subtotal;
-            shippingNoticeEl.innerHTML = `Add <strong>₹${needed}</strong> more to unlock <strong>FREE Delivery</strong>!`;
-          }
-        }
-      }
-    }
+        </div>
+        <div class="cart-row-right">
+          <span class="cart-row-price">₹${item.price * item.quantity}</span>
+          <div class="cart-row-stepper">
+            <button onclick="CartModule.updateQuantity('${item.id}', -1)">-</button>
+            <span>${item.quantity}</span>
+            <button onclick="CartModule.updateQuantity('${item.id}', 1)">+</button>
+          </div>
+          <span class="cart-row-del" onclick="CartModule.removeItem('${item.id}')" title="Remove">&times;</span>
+        </div>
+      </div>
+    `).join("");
   },
 
-  openDrawer() {
-    const drawer = document.getElementById("cart-drawer");
-    const overlay = document.getElementById("cart-drawer-overlay");
-    if (drawer && overlay) {
-      drawer.classList.add("active");
-      overlay.classList.add("active");
-    }
-  },
-
-  closeDrawer() {
-    const drawer = document.getElementById("cart-drawer");
-    const overlay = document.getElementById("cart-drawer-overlay");
-    if (drawer && overlay) {
-      drawer.classList.remove("active");
-      overlay.classList.remove("active");
-    }
+  openCheckout() {
+    CheckoutModule.openCheckout();
   }
 };

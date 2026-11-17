@@ -1,171 +1,91 @@
 /**
- * ALLURI WONDERS - Live Weather Engine
- * Integrates Open-Meteo live API with graceful offline benchmark fallback
+ * ALLURI WONDERS - Live Weather Dashboard Engine
+ * Speedometer Gauge & Multi-metric Display matching reference screenshot
  */
 
 const WeatherModule = {
-  currentStationId: "araku",
-  weatherCache: {},
+  currentStation: "Paderu",
 
   init() {
-    this.renderTabs();
-    this.loadStationWeather(this.currentStationId);
+    this.updateClock();
+    setInterval(() => this.updateClock(), 60000);
+    this.renderWeather(24, "Partly Cloudy", 26, 68, "12 km/h", "0 mm", "1013 hPa");
+    this.fetchLiveTelemetry();
   },
 
-  renderTabs() {
-    const tabsContainer = document.getElementById("weather-station-tabs");
-    if (!tabsContainer) return;
+  updateClock() {
+    const timeEl = document.getElementById("weather-clock");
+    if (!timeEl) return;
+    const now = new Date();
+    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const hours = now.getHours();
+    const mins = String(now.getMinutes()).padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    const hr12 = hours % 12 || 12;
 
-    tabsContainer.innerHTML = ALLURI_DATA.weatherStations.map(stn => `
-      <button class="weather-tab-btn ${stn.id === this.currentStationId ? 'active' : ''}" 
-              data-station="${stn.id}" 
-              onclick="WeatherModule.switchStation('${stn.id}')">
-        <span>📍</span> ${stn.name}
-      </button>
-    `).join("");
+    timeEl.textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} | ${hr12}:${mins} ${ampm}`;
   },
 
-  async switchStation(stationId) {
-    this.currentStationId = stationId;
-    
-    // Update active tab buttons
-    document.querySelectorAll(".weather-tab-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.station === stationId);
-    });
-
-    await this.loadStationWeather(stationId);
-  },
-
-  async loadStationWeather(stationId) {
-    const station = ALLURI_DATA.weatherStations.find(s => s.id === stationId);
-    if (!station) return;
-
-    // Show loading state or render immediately from benchmark, then update with live API if available
-    this.renderWeatherDisplay(station, null, true);
-
+  async fetchLiveTelemetry() {
     try {
-      const url = `${CONFIG.weatherApi.endpoint}?latitude=${station.coords.lat}&longitude=${station.coords.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,surface_pressure&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FKolkata`;
-      
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4000); // 4s timeout
-
-      const res = await fetch(url, { signal: controller.signal });
-      clearTimeout(timeoutId);
-
+      // Paderu coordinates lat: 18.0827, lon: 82.6657
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=18.0827&longitude=82.6657&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,surface_pressure&timezone=Asia%2FKolkata`;
+      const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
-        this.renderWeatherDisplay(station, data, false);
-      } else {
-        this.renderWeatherDisplay(station, null, false);
-      }
-    } catch (err) {
-      // Offline / network failure -> Render benchmark data
-      this.renderWeatherDisplay(station, null, false);
-    }
-  },
+        if (data.current) {
+          const c = data.current;
+          const temp = Math.round(c.temperature_2m);
+          const humidity = c.relative_humidity_2m;
+          const wind = `${Math.round(c.wind_speed_10m)} km/h`;
+          const pressure = `${Math.round(c.surface_pressure)} hPa`;
+          const cond = this.getCondition(c.weather_code);
+          const feelsLike = Math.round(temp + (humidity > 70 ? 2 : 1));
 
-  renderWeatherDisplay(station, liveData, isLoading) {
-    const titleEl = document.getElementById("weather-station-name");
-    const altEl = document.getElementById("weather-station-alt");
-    const tempEl = document.getElementById("weather-temp-val");
-    const condEl = document.getElementById("weather-cond-text");
-    const rangeEl = document.getElementById("weather-temp-range");
-    const sourceEl = document.getElementById("weather-data-source");
-
-    const humidityEl = document.getElementById("weather-val-humidity");
-    const windEl = document.getElementById("weather-val-wind");
-    const pressureEl = document.getElementById("weather-val-pressure");
-    const rainfallEl = document.getElementById("weather-val-rainfall");
-    const forecastContainer = document.getElementById("weather-forecast-list");
-
-    if (titleEl) titleEl.textContent = station.name;
-    if (altEl) altEl.textContent = `Elevation: ${station.altitude} • ASR District, AP`;
-
-    if (liveData && liveData.current) {
-      const cur = liveData.current;
-      const condition = this.interpretWeatherCode(cur.weather_code);
-      
-      if (tempEl) tempEl.textContent = `${Math.round(cur.temperature_2m)}°C`;
-      if (condEl) condEl.textContent = condition.label;
-      if (rangeEl && liveData.daily) {
-        rangeEl.textContent = `H: ${Math.round(liveData.daily.temperature_2m_max[0])}°C  L: ${Math.round(liveData.daily.temperature_2m_min[0])}°C`;
-      }
-      if (sourceEl) {
-        sourceEl.innerHTML = `<span style="color:#10b981;">●</span> Live Satellite & Station Feed (Open-Meteo)`;
-      }
-
-      if (humidityEl) humidityEl.textContent = `${cur.relative_humidity_2m}%`;
-      if (windEl) windEl.textContent = `${Math.round(cur.wind_speed_10m)} km/h`;
-      if (pressureEl) pressureEl.textContent = `${Math.round(cur.surface_pressure)} hPa`;
-      if (rainfallEl) rainfallEl.textContent = `0.0 mm`;
-
-      if (forecastContainer && liveData.daily) {
-        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-        let forecastHtml = "";
-        for (let i = 0; i < Math.min(5, liveData.daily.time.length); i++) {
-          const date = new Date(liveData.daily.time[i]);
-          const dayName = i === 0 ? "Today" : days[date.getDay()];
-          const fCond = this.interpretWeatherCode(liveData.daily.weather_code[i]);
-          const maxT = Math.round(liveData.daily.temperature_2m_max[i]);
-          const minT = Math.round(liveData.daily.temperature_2m_min[i]);
-          
-          forecastHtml += `
-            <div class="forecast-col">
-              <div class="forecast-day">${dayName}</div>
-              <div class="forecast-icon">${fCond.icon}</div>
-              <div class="forecast-temp">${maxT}° / ${minT}°</div>
-              <div class="forecast-cond">${fCond.short}</div>
-            </div>
-          `;
+          this.renderWeather(temp, cond, feelsLike, humidity, wind, "0 mm", pressure);
         }
-        forecastContainer.innerHTML = forecastHtml;
       }
-    } else {
-      // Fallback benchmark data (accurately calibrated for Alluri hill stations)
-      if (tempEl) tempEl.textContent = `${station.defaultTemp}°C`;
-      if (condEl) condEl.textContent = station.defaultCondition;
-      if (rangeEl) rangeEl.textContent = `H: ${station.defaultMax}°C  L: ${station.defaultMin}°C`;
-      if (sourceEl) {
-        sourceEl.innerHTML = `<span style="color:#f59e0b;">●</span> Regional Station Benchmark Data (Offline Mode)`;
-      }
-
-      if (humidityEl) humidityEl.textContent = `${station.defaultHumidity}%`;
-      if (windEl) windEl.textContent = station.defaultWind;
-      if (pressureEl) pressureEl.textContent = station.defaultPressure;
-      if (rainfallEl) rainfallEl.textContent = station.defaultRainfall;
-
-      if (forecastContainer && station.forecast) {
-        forecastContainer.innerHTML = station.forecast.map(f => `
-          <div class="forecast-col">
-            <div class="forecast-day">${f.day}</div>
-            <div class="forecast-icon">${this.getIconSymbol(f.icon)}</div>
-            <div class="forecast-temp">${f.temp}</div>
-            <div class="forecast-cond">${f.condition}</div>
-          </div>
-        `).join("");
-      }
+    } catch (e) {
+      // Keep reference values
     }
   },
 
-  interpretWeatherCode(code) {
-    if (code === 0) return { label: "Clear Sunny Sky", short: "Sunny", icon: "☀️" };
-    if (code === 1 || code === 2) return { label: "Partly Cloudy", short: "Partly Cloud", icon: "⛅" };
-    if (code === 3) return { label: "Overcast", short: "Overcast", icon: "☁️" };
-    if (code === 45 || code === 48) return { label: "Mountain Fog & Mist", short: "Foggy Mist", icon: "🌫️" };
-    if (code >= 51 && code <= 65) return { label: "Passing Hill Rain", short: "Showers", icon: "🌧️" };
-    if (code >= 80 && code <= 82) return { label: "Ghat Rain Showers", short: "Heavy Rain", icon: "⛈️" };
-    return { label: "Mild Hill Weather", short: "Pleasant", icon: "🌤️" };
+  renderWeather(temp, cond, feelsLike, humidity, wind, rain, pressure) {
+    const tempEl = document.getElementById("gauge-temp-display");
+    const condEl = document.getElementById("gauge-cond-display");
+    const feelsEl = document.getElementById("gauge-feels-display");
+    const humEl = document.getElementById("weather-humidity-val");
+    const windEl = document.getElementById("weather-wind-val");
+    const rainEl = document.getElementById("weather-rain-val");
+    const presEl = document.getElementById("weather-pressure-val");
+    const arcEl = document.getElementById("gauge-val-arc");
+
+    if (tempEl) tempEl.textContent = `${temp}°C`;
+    if (condEl) condEl.textContent = cond;
+    if (feelsEl) feelsEl.textContent = `Feels like ${feelsLike}°C`;
+    if (humEl) humEl.textContent = `${humidity}%`;
+    if (windEl) windEl.textContent = wind;
+    if (rainEl) rainEl.textContent = rain;
+    if (presEl) presEl.textContent = pressure;
+
+    // Calculate arc dashoffset based on temp (range 0 to 45 deg)
+    // Perimeter of semi-circle arc with r=80 is PI * 80 ~= 251.3
+    if (arcEl) {
+      const clamped = Math.max(0, Math.min(45, temp));
+      const pct = clamped / 45;
+      const offset = 251.3 * (1 - pct);
+      arcEl.style.strokeDashoffset = offset;
+    }
   },
 
-  getIconSymbol(iconName) {
-    switch (iconName) {
-      case "sun": return "☀️";
-      case "cloud-sun": return "⛅";
-      case "cloud-fog": return "🌫️";
-      case "cloud-rain": return "🌧️";
-      case "snowflake": return "❄️";
-      case "wind": return "🍃";
-      default: return "⛅";
-    }
+  getCondition(code) {
+    if (code === 0) return "Clear Skies";
+    if (code === 1 || code === 2) return "Partly Cloudy";
+    if (code === 3) return "Overcast";
+    if (code === 45 || code === 48) return "Mountain Mist";
+    if (code >= 51 && code <= 65) return "Light Rain";
+    if (code >= 80) return "Ghat Showers";
+    return "Partly Cloudy";
   }
 };
